@@ -6,3 +6,6 @@ Seis ações, 27 quadros por corpo/direção: ataque físico com espada de trein
 Raster simulado: 116.640 composições de combate (180 grupos de cabelo/barba/roupa/acessório × 24 corpos/direções × 27 quadros), nenhuma desconexão ortogonal ou corte; 60.480 composições de repouso/caminhada/corrida iguais à v1.0 (14 quadros sem piscada adicional); 25.920 ciclos inspecionados, pelo menos quatro poses distintas por ação; maior comprimento geométrico ombro–cotovelo–mão 7,301 px. Paletas amostradas, não produto cartesiano exaustivo. Suítes nativa e Chromium adicionadas, aguardam execução comprovada.
 ## Limites e decisões
 Nenhuma habilidade específica, classe, dano, PM, EN, cura numérica, condição ou regra de combate implementada. Efeitos são genéricos, não elementos oficiais. Personagens em pé: Mesa da Mestra sentada será frente posterior. Derrota ajoelhada, não caída horizontalmente. A estética de poses e efeitos exige avaliação humana. Renderizador adaptado em módulo separado para preservar v1.0; usa funções de geometria e oclusão existentes. Nenhuma imagem gerada. Nenhuma alteração no repositório oficial.
+
+## Homologação concluída
+Run 46697560689: sucesso. Publicação 46697557129: sucesso.
