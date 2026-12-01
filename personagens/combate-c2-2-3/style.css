@@ -1,0 +1,27 @@
+@import url('../combate-c2-2-2/style.css');
+/* Symmetric central pair; narration gets its own right-hand column.
+   Equal outer tracks hold the pair at the center independently of text width. */
+.room.inside-map{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:clamp(8px,1.6vw,24px);row-gap:0;align-items:end;justify-items:center;padding:2px 12px 3px;overflow:visible}
+#playerHost{grid-column:2;grid-row:1}
+#gmHost{grid-column:3;grid-row:1}
+.room.inside-map .narration{grid-column:4;grid-row:1;align-self:center;justify-self:start;width:min(100%,340px);max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .room.inside-map{grid-template-columns:minmax(0,1fr) 46px 46px minmax(0,1fr);column-gap:4px;padding:2px 4px;align-items:end}
+ .host-figure{height:57px}
+ .host-name{font-size:9px}
+ .room.inside-map .narration{padding:3px 4px}
+ .narration p{font-size:9px;line-height:1.2}
+ .narration button{font-size:9px;min-height:30px;padding:3px;white-space:normal}
+}
+/* On narrow portrait screens, give the right-hand narration sufficient width.
+   The pair stays adjacent near the center, shifted slightly left if necessary. */
+@media(max-width:400px) and (orientation:portrait){
+ .room.inside-map{grid-template-columns:minmax(0,0.7fr) 46px 46px minmax(100px,1.3fr);column-gap:3px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .room.inside-map{grid-template-columns:minmax(0,1fr) 48px 48px minmax(0,1fr);column-gap:6px;padding:0 4px 2px}
+ .host-figure{height:49px}
+ .room.inside-map .narration{display:block;padding:3px 5px}
+ .narration p{font-size:9px;line-height:1.1}
+ .narration button{min-height:25px;margin-top:2px;font-size:9px;padding:2px 5px}
+}
