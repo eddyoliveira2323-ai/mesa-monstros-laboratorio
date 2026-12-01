@@ -1,0 +1,8 @@
+@import url('../mesa-m1/style.css');
+.world-controls{border:1px solid #536052;border-radius:7px;background:#25312b;padding:6px 9px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;align-items:end}
+.world-controls label{display:grid;gap:2px;font-size:11px;color:#ead7b3}
+.world-controls select{width:100%;min-width:0}
+.world-controls p{grid-column:1/-1;font-size:10px;margin:0}
+footer a{color:#dbc49b}
+@media(min-width:901px) and (min-height:650px){.shell{grid-template-rows:auto minmax(0,1fr) auto auto auto}}
+@media(max-width:600px){.world-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -75,8 +75,8 @@ function props(c){
  for(const [x,y] of [[117,107],[267,107],[147,138],[237,138]]){ellipse(c,x,y,8,4,'#e0c494');ellipse(c,x,y,6,3,'#87633d');r('#c58a4f',x-3,y-1,6,2);r('#3e2d25',x+10,y-6,5,8);r('#b57948',x+11,y-5,3,5);r('#d7b77a',x+15,y-4,2,3);}
  r('#3b2c26',187,127,9,7);r('#e1cda0',188,128,7,5);r('#857051',191,128,1,5);
 }
-export function drawScene(c,scratch,selected='a4',frame=0,opts={}){
- c.clearRect(0,0,WIDTH,HEIGHT);c.imageSmoothingEnabled=false;floor(c);
+export function drawScene(c,scratch,selected='a4',frame=0,opts={},background=floor){
+ c.clearRect(0,0,WIDTH,HEIGHT);c.imageSmoothingEnabled=false;background(c);
  const draw=(s)=>{chair(c,s);drawSeated(scratch.seated,scratch.source,s.dir,frame,opts[s.id]||s);c.drawImage(scratch.seated.canvas,s.x-16,s.y-28);chair(c,s,true);};
  // Rear and side characters are drawn first; tabletop naturally occludes their legs.
  draw(SEATS[0]);

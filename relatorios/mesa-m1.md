@@ -6,3 +6,6 @@ Cena fora do combate: mesa compacta oval em madeira, Mestra ao fundo voltada par
 Composição, cores, escala e arranjo dos cinco assentos são propostas para avaliação visual; comidas genéricas, não ligadas ainda a antecedentes. Sem animação de sentar/levantar nesta etapa, gestos de conversa ou regras. Não integra a campanha. Nenhuma alteração nos módulos aprovados de combate.
 
 Auditoria inicial em raster simulado, com o renderizador real v1.0: 96/96 poses (6 corpos × 4 direções × 4 quadros), 391–560 pixels opacos por pose, pés na linha 36; 24/24 composições completas renderizadas. Ajuste preventivo da oclusão: rosto da Mestra acima da borda traseira; cadeiras laterais fora do tampo. 139 arquivos anteriores preservados, exceto índice e relatório C2.6. A homologação Chromium e avaliação estética permanecem pendentes.
+
+## Homologação
+Run 46756774160 e publicação 46756770784 concluídos com sucesso. Composição aprovada visualmente; próxima etapa separa mundo e mesa.
