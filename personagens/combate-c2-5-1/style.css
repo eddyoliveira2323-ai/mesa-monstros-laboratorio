@@ -1,0 +1,6 @@
+@import url('../combate-c2-5/style.css');
+.preview-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;flex:none}
+.slow-check{display:flex;align-items:center;gap:5px;font-size:11px;color:#ded8c6;cursor:pointer;min-height:32px}
+.slow-check input{accent-color:#d7b475;width:15px;height:15px}
+@media(max-width:600px){.preview-controls{align-self:end}.slow-check{font-size:10px}}
+@media(orientation:landscape) and (max-height:500px){.preview-controls{gap:4px}.slow-check{font-size:10px}}
