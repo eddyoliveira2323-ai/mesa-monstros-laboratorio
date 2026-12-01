@@ -1,0 +1,12 @@
+@import url('../combate-c2-2-1/style.css');
+/* Separate hosts from tactical units, but keep both on one continuous ground plane. */
+.room.inside-map{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:8px;align-items:end;justify-items:center;padding:2px 12px 3px;background:none;overflow:visible}
+.host.player,.host.gm{position:relative;display:flex;align-items:center;justify-content:end;flex-direction:column;width:auto;height:auto;max-width:100%;min-width:0;flex:none;gap:0}
+.host-figure{position:relative;flex:none;height:clamp(62px,calc(var(--hosts-height) - 22px),126px);aspect-ratio:4/5;isolation:isolate}
+.host.player canvas,.host.gm canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;filter:none;z-index:2}
+.ground-shadow{position:absolute;z-index:1;left:20%;right:20%;top:86%;height:10%;border-radius:50%;background:#28351e9c;box-shadow:0 1px 2px #25321c45}
+.host-name{position:relative;z-index:3;font-size:clamp(10px,1vw,13px);line-height:16px;margin-top:-1px}
+.narration{align-self:center;justify-self:center;width:min(100%,340px);min-width:0;box-shadow:0 2px 5px #1c271a55}
+.narration button{min-height:32px;font-size:11px;padding:3px 8px;margin-top:4px;max-width:100%}
+@media(max-width:600px){.room.inside-map{grid-template-columns:58px minmax(0,1fr) 58px;padding:2px 4px;gap:3px}.host-figure{height:76px}.narration{padding:4px}.narration p{font-size:10px}.narration button{min-height:30px;font-size:10px;line-height:1.15;padding:3px 4px}.host-name{font-size:10px;padding:0 2px}}
+@media(orientation:landscape) and (max-height:500px){.room.inside-map{grid-template-columns:1fr minmax(0,2fr) 1fr;gap:5px;padding:0 4px;overflow:visible}.host-figure{height:49px}.host-name{line-height:12px}.narration{padding:2px 6px;display:grid;grid-template-columns:1fr auto;column-gap:5px;align-items:center}.narration strong{grid-column:1}.narration p{grid-column:1;font-size:9px}.narration button{grid-column:2;grid-row:1/3;margin:0;min-height:32px}}

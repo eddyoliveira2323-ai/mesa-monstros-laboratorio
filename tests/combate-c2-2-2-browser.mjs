@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright';
+const root=resolve(fileURLToPath(new URL('..',import.meta.url)));const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'};
+const server=createServer(async(req,res)=>{try{const f=resolve(root,'.'+new URL(req.url,'http://local').pathname);if(!f.startsWith(root+sep))throw Error('path');const b=await readFile(f);res.writeHead(200,{'Content-Type':mime[extname(f)]||'application/octet-stream'});res.end(b)}catch{res.writeHead(404);res.end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
+try{browser=await chromium.launch({headless:true});const results=[];let checks=0;
+for(const [width,height] of [[320,640],[390,780],[740,360],[1366,768],[1920,1080]]){const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('http://127.0.0.1:'+server.address().port+'/personagens/combate-c2-2-2.html');await page.waitForFunction(()=>document.querySelectorAll('.unit').length===8);
+assert.equal(await page.locator('[data-side="ally"]').count(),5);assert.equal(await page.locator('[data-side="enemy"]').count(),3);checks+=2;
+// Check actual rendered sprite dimensions and nontransparent pixels, not just DOM presence.
+const visual=await page.evaluate(()=>[...document.querySelectorAll('.unit')].map(u=>{
+ const f=u.querySelector('.figure'),c=f.querySelector('canvas'),p=f.querySelector('.pedestal'),r=c.getBoundingClientRect(),fr=f.getBoundingClientRect(),pr=p?.getBoundingClientRect(),style=getComputedStyle(c);
+ const alpha=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let pixels=0;for(let i=3;i<alpha.length;i+=4)if(alpha[i])pixels++;
+ return {id:u.dataset.id,w:r.width,h:r.height,fw:fr.width,fh:fr.height,pixels,visible:style.visibility==='visible'&&style.display!=='none'&&Number(style.opacity)>0,base:pr?{w:pr.width,h:pr.height}:null};
+}));
+assert.equal(visual.length,8);
+for(const v of visual){assert.ok(v.visible&&v.w>=22&&v.h>=27&&v.fw>=22&&v.fh>=27&&v.pixels>40,JSON.stringify(v));if(v.base)assert.ok(v.base.w>15&&v.base.h>4,JSON.stringify(v));checks++;}
+if(width>=901&&height>=650){assert.ok(await page.evaluate(()=>{const h=document.querySelector('.hud').getBoundingClientRect();return h.top>=0&&h.bottom<=innerHeight+1&&document.documentElement.scrollHeight<=innerHeight+1;}),'HUD outside viewport '+width+'x'+height);checks++;}
+assert.equal(await page.locator('#hosts .screen').count(),0);checks++;
+const hostLayout=await page.evaluate(()=>{const p=document.querySelector('#playerHost').getBoundingClientRect(),g=document.querySelector('#gmHost').getBoundingClientRect(),b=document.querySelector('#board').getBoundingClientRect();return {ordered:p.right<g.left,player:p.left>=b.left,gm:g.right<=b.right,shadows:[...document.querySelectorAll('.ground-shadow')].map(e=>{const s=e.getBoundingClientRect(),c=e.parentElement.querySelector('canvas').getBoundingClientRect();return {w:s.width,h:s.height,foot:Math.abs((s.top+s.height/2)-(c.top+c.height*.9))};})}});assert.ok(hostLayout.ordered&&hostLayout.player&&hostLayout.gm&&hostLayout.shadows.length===2&&hostLayout.shadows.every(s=>s.w>0&&s.h>0&&s.foot<3));checks++;
+const oldGM=await page.locator('#gm').evaluate(c=>c.toDataURL());await page.locator('#gmGesture').click();assert.notEqual(await page.locator('#gm').evaluate(c=>c.toDataURL()),oldGM);assert.ok(await page.locator('#gmGesture').isEnabled());checks++;
+assert.equal(await page.locator('#board #hosts #gm').count(),1);assert.equal(await page.locator('#board #hosts #player').count(),1);assert.equal(await page.locator('#battleField [data-side="ally"] .pedestal').count(),5);assert.equal(await page.locator('#battleField [data-side="enemy"] .pedestal').count(),0);checks+=4;
+assert.ok(await page.evaluate(()=>{const b=document.querySelector('#battleField').getBoundingClientRect();return [...document.querySelectorAll('.unit')].every(u=>{const r=u.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1})}),'unit clipped '+width);checks++;
+if(width>=1000){assert.ok(await page.locator('.shell').evaluate(el=>el.getBoundingClientRect().width/innerWidth>=.94));checks++;}
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));checks++;
+assert.ok(await page.evaluate(()=>{const a=[...document.querySelectorAll('[data-side="ally"]')].map(x=>x.getBoundingClientRect().left);const e=[...document.querySelectorAll('[data-side="enemy"]')].map(x=>x.getBoundingClientRect().left);return Math.max(...a)<Math.min(...e)}));checks++;
+assert.ok(await page.evaluate(()=>{const g=[...document.querySelectorAll('.unit')].map(e=>e.getBoundingClientRect());return g.every((a,i)=>g.every((b,j)=>i===j||a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1))}),'overlapping unit controls '+width);checks++;
+await page.locator('[data-id="a2"]').click();assert.equal(await page.locator('#activeName').innerText(),'Lia');checks++;
+await page.locator('[data-id="e3"]').click();assert.ok((await page.locator('#targetName').innerText()).includes('Xamã'));checks++;
+await page.locator('[data-command="skills"]').click();assert.equal(await page.locator('#options button').count(),3);checks++;
+await page.locator('[data-demo="heal"]').click();await page.locator('#preview').click();assert.ok(await page.locator('#preview').isEnabled());checks++;
+await page.locator('[data-command="items"]').click();assert.ok(await page.locator('#preview').isDisabled());checks++;
+assert.deepEqual(errors,[]);checks++;results.push({width,height,visual});await page.close();}
+console.log(JSON.stringify({checks,results,browser:browser.version()}));
+}finally{await browser?.close();await new Promise(r=>server.close(r));}
