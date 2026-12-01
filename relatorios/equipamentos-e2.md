@@ -8,3 +8,6 @@ Base E1 aprovada visualmente pelo usuário: 86b1c3475bed98a8be13650170c22f2a294b
 ## Auditoria
 Raster simulado: 630 configurações de ícones (6×5×7×3), 210 aparências distintas sem moldura, nenhum corte. 33.600 composições de sprites (24 corpos/direções × 40 quadros de ações × 35 propriedades, raridade fixa por não recolorir o sprite), todas com a silhueta da E1; 17.195 idênticas, 16.405 modificadas por inlay. Todos os estados sem encantamento e sem ferramenta preservados. Paletas de personagem padrão; não exaustivo em personalização corporal.
 Suítes nativas E1/E2 e Chromium E2 adicionadas ao workflow; resultado pendente até execução comprovada. Limitações: sem avaliação estética humana desta entrega; ícones e símbolos são propostas originais, não atlas oficiais; detalhes elementais podem ficar ocluídos quando a ferramenta é escondida pelo corpo. Materiais continuam diferenciados pela paleta, não por nova geometria de lâminas. Nenhuma alteração de inventário, energia, encantamentos reais ou salvamento.
+
+## Homologação concluída
+Run 46691748836: sucesso, incluindo suítes nativas E1/E2 e Chromium E2 nos quatro viewports. Publicação 46691744887: sucesso. Usuário aprovou visualmente a E2 em 01/12/2026.
