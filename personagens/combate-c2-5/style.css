@@ -1,0 +1,4 @@
+@import url('../combate-c2-4/style.css');
+.effects-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;image-rendering:pixelated}
+.unit[data-healing=true] .figure canvas{filter:drop-shadow(0 0 4px #a4e5b6)}
+.unit[data-heal-target=true] .pedestal{box-shadow:0 0 0 2px #a4e5b6,0 3px 0 #203847}
