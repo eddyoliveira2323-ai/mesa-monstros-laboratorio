@@ -1,0 +1,11 @@
+@import url('../combate-c2-2-3/style.css');
+/* A moving sprite is independent of the stationary support and name.
+   The whole unit's stacking order is lifted while its canvas travels. */
+.unit[data-moving=true]{z-index:10;pointer-events:none}
+.unit[data-moving=true] .figure{isolation:auto}
+.unit[data-moving=true] .figure canvas{transform:translate(var(--move-x,0px),var(--move-y,0px));filter:none;z-index:3}
+.unit .travel-shadow{display:none;position:absolute;left:24%;width:52%;top:86%;height:9%;border-radius:50%;padding:0;background:#293a2290;z-index:2;transform:translate(var(--move-x,0px),var(--move-y,0px))}
+.unit[data-moving=true] .travel-shadow{display:block}
+.unit[data-moving=true] .pedestal{box-shadow:0 2px 0 #203847,0 3px 3px #24341b66}
+.unit[data-moving=true]::after{display:none}
+.unit[data-impact=true] .figure canvas{filter:brightness(1.6) drop-shadow(1px 2px 0 #28331e99)}
