@@ -1,0 +1,70 @@
+import {drawSprite as baseSprite} from '../v1.0/renderer.mjs';
+import {drawSprite as combatSprite} from '../combate-c1/renderer.mjs';
+import {DEFAULT_STATE,rect,mask,I} from '../v1.0/palette.mjs';
+import {COMBAT_SPECS} from '../combate-c1/combat.mjs';
+const $=id=>document.getElementById(id);
+const ctx=c=>c.getContext('2d');
+const allies=[
+ {id:'a1',name:'Bran',role:'Retaguarda',x:13,y:18,race:'dwarf',body:'male',shirt:1,hairColor:1,hp:48,mp:12,en:80},
+ {id:'a2',name:'Lia',role:'Retaguarda',x:13,y:50,race:'elf',body:'female',hair:'long',hairColor:2,shirt:4,hp:39,mp:42,en:64},
+ {id:'a3',name:'Nara',role:'Retaguarda',x:13,y:82,race:'human',body:'female',hair:'braid',shirt:2,hp:45,mp:34,en:73},
+ {id:'a4',name:'Toren',role:'Frente',x:34,y:34,race:'human',body:'male',shirt:0,hp:62,mp:18,en:86},
+ {id:'a5',name:'Ivo',role:'Frente',x:34,y:66,race:'elf',body:'male',shirt:3,hp:52,mp:25,en:78}
+];
+const enemies=[{id:'e1',name:'Goblin I',x:66,y:34,color:'#77924b'},{id:'e2',name:'Goblin II',x:66,y:66,color:'#849e55'},{id:'e3',name:'Xamã',x:87,y:50,color:'#658e6a'}];
+const commands={attack:['Ataque físico','Selecione um inimigo. Esta prévia não aplica dano.','strike'],skills:['Habilidades','Espaço reservado para as habilidades equipadas. Escolha um exemplo visual.','cast'],items:['Itens','Espaço reservado para os consumíveis disponíveis.',null],guard:['Defesa','Prévia da postura defensiva. Nenhuma regra é aplicada.','guard'],position:['Posição','As bases são fixas neste teste. A troca animada entre duas posições será desenvolvida na próxima etapa.',null],flee:['Fugir','Comando de interface ilustrativo, sem saída de combate.',null]};
+const state={active:'a4',target:'e1',command:null,action:null,frame:0,playing:false};
+let running=0;const nodes=new Map;
+const opts=u=>({...DEFAULT_STATE,...u,scarf:false,blink:false});
+function forest(){
+ const canvas=$('terrain'),board=$('board'),w=Math.max(100,Math.round((board.clientWidth||960)/3)),h=Math.max(64,Math.round((board.clientHeight||540)/3));
+ canvas.width=w;canvas.height=h;const c=ctx(canvas);let seed=12;const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+ const horizon=Math.round(h*.28);
+ rect(c,'#82ad9f',0,0,w,horizon);rect(c,'#456c47',0,Math.round(h*.1),w,horizon);rect(c,'#6b884d',0,horizon,w,h-horizon);
+ for(let i=0;i<Math.ceil(w/10);i++){const x=Math.floor(rand()*w),y=Math.round(h*.10)+Math.floor(rand()*Math.max(5,h*.15)),size=10+Math.floor(rand()*8);rect(c,'#514933',x,y,3,size+16);rect(c,'#365c3e',x-size,y-size,size*2+2,size*2);rect(c,'#47764a',x-size+3,y-size+2,size*2-4,size+5);rect(c,'#68934f',x-size+5,y-size+4,size,5);}
+ for(let y=horizon;y<h;y++){const t=(y-horizon)/Math.max(1,h-horizon),width=Math.round(w*(.19+.40*t)),x=Math.floor((w-width)/2);rect(c,y%5===0?'#a9a76c':'#b6b47b',x,y,width,1);}
+ for(let i=0;i<Math.round(w*h/32);i++){const x=Math.floor(rand()*w),y=horizon+Math.floor(rand()*(h-horizon));rect(c,['#789651','#9da767','#668a4c','#c0b77d'][Math.floor(rand()*4)],x,y,1+Math.floor(rand()*2),1);}
+}
+function goblin(c,u){c.clearRect(0,0,32,40);const colors={i:I,g:u.color,h:'#b8c77b',s:'#536638',r:'#7b4840',m:'#b3875e',e:'#e6cc80'};
+ mask(c,6,7,['....iiiiiiii....','..iigggggggii...','iiigghhhhhggi...','iggggggggggggi..','..iggggegggggi..','..iggggiggggii..','...iggggggii....','....iiiiii......'],colors);
+ mask(c,9,16,['..iiiiii..','.irrrrrri.','irrrrrrrri','irrrrrrrri','imrrrrrrmi','.iiiiiiii.','.immimmi..','immmimmm i'.replace(' ',''),'iiii.iiii.'],colors);
+ rect(c,I,7,20,4,5);rect(c,u.color,8,21,2,3);rect(c,'#bca58a',5,15,2,9);rect(c,I,4,24,5,2);
+}
+function drawUnit(u,c,enemy=false){if(enemy)goblin(c,u);else if(state.playing&&u.id===state.active)combatSprite(c,'right',state.action,state.frame,opts(u));else baseSprite(c,'right','idle',0,opts(u));}
+function buildUnits(){for(const [side,rows] of [['ally',allies],['enemy',enemies]])for(const u of rows){const b=document.createElement('button');b.className='unit';b.dataset.side=side;b.dataset.id=u.id;b.style.left=u.x+'%';b.style.top=u.y+'%';b.setAttribute('aria-label',(side==='ally'?'Aliado ':'Inimigo ')+u.name);const c=document.createElement('canvas');c.width=32;c.height=40;const figure=document.createElement('span');figure.className='figure';if(side==='ally'){const support=document.createElement('span');support.className='pedestal';support.setAttribute('aria-hidden','true');figure.append(support);}figure.append(c);const label=document.createElement('span');label.className='unit-name';label.textContent=u.name;b.append(figure,label);b.onclick=()=>{stop();if(side==='ally')state.active=u.id;else state.target=u.id;render();};$('units').append(b);nodes.set(u.id,{b,c,u,enemy:side==='enemy'});}}
+
+function layout(){
+ const field=$('battleField'),w=field.clientWidth,h=field.clientHeight;
+ if(w>0&&h>0){
+  // Three rear-row figures fit even at the smallest supported heights.
+  const size=Math.max(22,Math.min(88,Math.floor((h*.30-19)/1.40),Math.floor(w*.115)));
+  field.style.setProperty('--figure-size',size+'px');
+  for(const n of nodes.values()){
+   const figure=n.c.parentElement;
+   figure.style.width=size+'px';figure.style.height=(size*1.25)+'px';
+   figure.style.minWidth=size+'px';figure.style.minHeight=(size*1.25)+'px';
+   n.c.style.width=size+'px';n.c.style.height=(size*1.25)+'px';
+  }
+ }
+ const board=$('board'),key=board.clientWidth+'x'+board.clientHeight;
+ if(key!==layout.last){layout.last=key;forest();}
+}
+
+function render(){
+ const u=allies.find(a=>a.id===state.active),e=enemies.find(a=>a.id===state.target);
+ for(const [id,n] of nodes){n.b.setAttribute('aria-pressed',String(id===state.active||id===state.target));drawUnit(n.u,ctx(n.c),n.enemy);}
+ baseSprite(ctx($('portrait')),'down','idle',0,opts(u));
+ $('activeName').textContent=u.name;$('activeRole').textContent=u.role;$('targetName').textContent='Alvo: '+e.name;
+ $('vitals').replaceChildren();for(const [name,v,max,col] of [['HP',u.hp,70,'#b56859'],['MP',u.mp,50,'#739ac7'],['EN',u.en,100,'#a3b569']]){const el=document.createElement('div');el.className='vital';const labels=document.createElement('div');const l=document.createElement('span');l.textContent=name;const r=document.createElement('span');r.textContent=v+'/'+max;labels.append(l,r);const bar=document.createElement('span');bar.className='bar';const fill=document.createElement('i');fill.style.width=v/max*100+'%';fill.style.background=col;bar.append(fill);el.append(labels,bar);$('vitals').append(el);}
+ for(const b of $('commands').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.command===state.command));
+ $('preview').disabled=!state.action||state.playing;
+}
+function choose(cmd){stop();state.command=cmd;const [title,description,action]=commands[cmd];state.action=action;$('contextTitle').textContent=title;$('contextText').textContent=description;$('options').replaceChildren();
+ if(cmd==='skills'){for(const [id,label] of [['cast','Conjuração'],['heal','Cura'],['strike','Golpe']]){const b=document.createElement('button');b.textContent=label;b.dataset.demo=id;b.setAttribute('aria-pressed',String(id===state.action));b.onclick=()=>{stop();state.action=id;for(const x of $('options').children)x.setAttribute('aria-pressed',String(x.dataset.demo===id));render()};$('options').append(b);}}
+ $('narration').textContent='Comando selecionado: '+title+'. Inspecione a ação na miniatura.';render();
+}
+function stop(){running++;state.playing=false;state.frame=0;}
+function preview(){if(!state.action)return;stop();const token=running;state.playing=true;const spec=COMBAT_SPECS[state.action];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;state.frame=reduce?spec.contact:0;render();
+ if(reduce){state.playing=false;$('preview').disabled=false;return;}
+ function next(){if(token!==running)return;if(state.frame===spec.times.length-1){stop();render();return;}state.frame++;render();setTimeout(next,spec.times[state.frame]);}setTimeout(next,spec.times[0]);}
+baseSprite(ctx($('gm')),'down','idle',0,{...DEFAULT_STATE,race:'human',body:'female',hair:'long',hairColor:6,shirt:4,scarf:false});baseSprite(ctx($('player')),'down','idle',0,{...DEFAULT_STATE,race:'human',body:'male',hair:'swept',hairColor:0,shirt:0,scarf:true});buildUnits();layout();if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(layout);observer.observe($('board'));observer.observe($('battleField'));}window.addEventListener('resize',layout);for(const b of $('commands').querySelectorAll('button'))b.onclick=()=>choose(b.dataset.command);$('preview').onclick=preview;render();
