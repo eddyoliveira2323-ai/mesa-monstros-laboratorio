@@ -1,0 +1,26 @@
+name: Equipamentos E2 — validação
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'personagens/equipamentos-e2/**'
+      - 'personagens/equipamentos-e2.html'
+      - 'tests/equipamentos-e*.mjs'
+      - '.github/workflows/equipamentos-e2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/equipamentos-e1.mjs
+      - run: node tests/equipamentos-e2.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/equipamentos-e2-browser.mjs
