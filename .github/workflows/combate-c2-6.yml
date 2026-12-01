@@ -1,0 +1,45 @@
+name: Combate C2.6 — homologação cumulativa
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'personagens/combate-c2-6.html'
+      - 'tests/combate-c2-6-browser.mjs'
+      - '.github/workflows/combate-c2-6.yml'
+      - 'personagens/v1.0/**'
+      - 'personagens/combate-c1/**'
+      - 'personagens/combate-c2-2-3/**'
+      - 'personagens/combate-c2-4/**'
+      - 'personagens/combate-c2-5/**'
+      - 'personagens/combate-c2-5-1/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/v1.0-regression.mjs
+      - run: node tests/equipamentos-e1.mjs
+      - run: node tests/equipamentos-e2.mjs
+      - run: node tests/combate-c1.mjs
+      - run: node tests/combate-c2-3.mjs
+      - run: node tests/combate-c2-4.mjs
+      - run: node tests/combate-c2-5.mjs
+      - run: node tests/combate-c2-5-1.mjs
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/combate-c2-6-browser.mjs
