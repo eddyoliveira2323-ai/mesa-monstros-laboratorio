@@ -1,0 +1,21 @@
+name: MAP-00 — validação territorial
+on:
+  push:
+    branches: [main]
+    paths: ['mapa/**', 'tests/map-00*.mjs', '.github/workflows/map-00.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/map-00.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/map-00-browser.mjs

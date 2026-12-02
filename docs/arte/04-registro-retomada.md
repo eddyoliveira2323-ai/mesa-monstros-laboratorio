@@ -19,3 +19,6 @@
 5. Ao fechar etapa, atualizar README deste caderno, inventário, arquivo temático e registro, com links/commits/limitações/próximo passo. Se falha CI, registrar diagnóstico e correção em nova versão; não declarar sucesso pendente.
 ## Retomada em nova conversa
 "Sou a frente artística de Mesa & Monstros. Leia integralmente docs/arte do repositório mesa-monstros-laboratorio, confira HEAD, consulte caderno narrativo e SACE atualizados pelos links do README. Abra o último relatório e Actions. Preserve todas as versões aprovadas, não reinicie nem integre ao oficial. Continue apenas o pacote autorizado pelo usuário, registrando D/P/A/E, evidências, pendências e próximo passo. Prototipar por código; não gerar imagens avulsas. Próximo pacote proposto no checkpoint: MAP-00, planta navegável, aguarda aprovação."
+
+## MAP-00 — autorização e execução
+Usuário autorizou MAP-00 e adicionou braço/lago da fazenda, rio do bosque, ponte improvisada reformável e possibilidade de lago junto à mina. Diretrizes costeiras preservadas. Protótipo [MAP-00](../../mapa/map-00.html) e [relatório](../../relatorios/map-00.md); 112 casos de rota, 8.296 células verificadas em V8, CI e avaliação visual pendentes. Próximo: testar circulação e proporções antes de MAP-01. Comunicar adendo à principal III; não alterar oficial. Óculos Mestra e C3.1 permanecem independentes.

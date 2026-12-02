@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {W,H,T,SPAWN,POINTS,makeMap,route,canStand,move,tile,metrics} from '../mapa/map-00/model.mjs';
+let cases=0,steps=0;for(const east of [false,true])for(const forest of ['improvised','restored']){const m=makeMap({east,forest});for(const p of POINTS){const q=route(m,SPAWN,p);assert.equal(!!q,east||p.id!=='east',p.id);if(q){for(const a of q){assert.ok(canStand(m,a.x,a.y));steps++;}assert.equal(metrics(q,1.35).seconds,metrics(q).tiles*1.35/5);}cases++;}assert.equal(tile(m,87,143),T.pier);assert.equal(tile(m,29,68),T.river);assert.equal(tile(m,116,16),T.river);assert.ok(!canStand(m,5.5,140.5));const b=move(m,{x:5.5,y:135.5},0,10);assert.ok(b.y<136);assert.ok(canStand(m,b.x,b.y));}
+console.log(JSON.stringify({cases,steps}));
