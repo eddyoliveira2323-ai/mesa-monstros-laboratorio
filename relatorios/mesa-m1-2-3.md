@@ -8,3 +8,6 @@ Grafo de 8 nós: abertura, três motivações (vida anterior, oportunidades, apo
 Teste nativo do grafo, estados imutáveis, retorno e entradas inválidas; navegador cumulativo em 5 resoluções, 6 caminhos por resolução, reinício, pausa/retomada, Escape, foco, proporção da cena, limites do diálogo e invariância dos indicadores. CI pendente. Nenhum código oficial, AMSI ou imagem gerada.
 
 Auditoria inicial em V8: 6/6 caminhos, 18 transições percorridas, 8 nós; 43/43 verificações adicionais em DOM simulado (retrato substituído por stub, não equivale ao Chromium). 179 arquivos anteriores preservados byte a byte, salvo índice e relatório da M1.2.2.1. CI pendente.
+
+## Homologação concluída
+Run 46803515930: sucesso, 595 verificações Chromium e 480 poses em cinco resoluções; 6 caminhos, 18 transições, 4 entradas inválidas rejeitadas. Pages 46803514669: sucesso.
