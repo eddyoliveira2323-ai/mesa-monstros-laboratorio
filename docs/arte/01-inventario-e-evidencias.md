@@ -19,3 +19,5 @@ D: quatro classes, oito vertentes, seis híbridos em design (fusão ainda audit�
 
 ## MAP-00 — território
 [Protótipo navegável](https://eddyoliveira2323-ai.github.io/mesa-monstros-laboratorio/mapa/map-00.html), [relatório](../../relatorios/map-00.md). Modelo em mapa/map-00/model.mjs, apresentação em lab.mjs e style.css; 112 casos e 8.296 células de rotas em V8; CI pendente. Não equivale à integração oficial.
+
+MAP-00 homologado: run 46976610724 (112 casos, 8.296 células de rotas; 65 verificações Chromium em cinco viewports), Pages 46976607673 sucesso. Organização geral vista de cima considerada adequada; perspectiva de exploração requer MAP-00.1.
