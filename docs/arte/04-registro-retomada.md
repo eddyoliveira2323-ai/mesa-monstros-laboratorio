@@ -6,6 +6,11 @@
 - A: óculos claros ausentes, perfil Mestra de combate antigo, Toren/Lia fixtures de raças divergentes; não substituir em versões históricas. Arte de retratos, catálogo de NPCs, roupa e expressões finais, mapa, circulação, interior, crescimento e rotinas em aberto.
 - A: não há validação de geografia final, velocidade real, desempenho em aparelhos físicos nem integração de animações com SACE. Fonte do SACE atual diferencia D/P/E/A; manter física e lógica independentes.
 - P: MAP-00 proposto como próximo pacote; definição de nome/ordem e métricas experimentais é proposta da frente artística, não autorização narrativa. M1.2.5.2 pequena adequação de identidade separada. Aguardar autorização de produção.
+## Adendo de geografia costeira — 02/12/2026
+- D: aldeia próxima da praia no continente; cais principal na praia ao sul; mar com pesca afastada da costa e masmorras marítimas futuras. Expansões a leste e ponte aproximadamente alinhada com a praça. Registro artístico do esclarecimento direto do usuário.
+- P: rio norte–sul a leste com foz no litoral, acesso costeiro separado da ponte, casa de Marina próxima à praia, corredor ribeirinho com moinho futuro. Forma e posições não homologadas.
+- A: harmonizar com a Conversa principal III (04-geografia-expansao.md e referências à localização de Marina); nenhuma edição no repositório oficial. Cabeças consultadas nesta rodada: narrativa 96ce106570ed8479eff7f9c2d5fe205c2305ca2e, SACE b16a00e19a3a864976153eed3e4aed94459fb522.
+- MAP-00 deve incorporar a nova distribuição e provar acessibilidade do cais antes da ponte e bloqueio da expansão leste até sua abertura. Nesta rodada apenas revisão documental, sem implementação do mapa ou mar.
 ## Regras de manutenção
 1. Ler HEAD atual dos três repositórios/branches antes de cada conjunto relevante. Registrar SHA fixo e link móvel, arquivo alterado, motivo, teste real vs simulado, CI e aprovação visual separadamente.
 2. Preservar arquivos versionados e histórico; novos protótipos em versões próprias, atualizar índice e relatório. Usar commit incremental com verificação de HEAD; não sobrescrever trabalho paralelo.
