@@ -6,3 +6,6 @@ Vila com telhados e construções variadas, bosque com árvores de copas sobrepo
 Regressões M1–M1.2.4.1 no candidato, 448 estados ambientais em cada viewport, fundo opaco, pixels opacos do primeiro plano invariáveis, cobertura da arena e proporção, rotação/redimensionamento, três novos seletores. Publicação e Chromium pendentes. Avaliação artística pelo usuário necessária.
 
 Auditoria inicial em raster simulado: 2240 estados renderizados em cinco proporções de arena simuladas, sem pixels transparentes; [{"width":320,"height":320,"w":384,"h":384,"distinct":277},{"width":600,"height":180,"w":794,"h":238,"distinct":277},{"width":1200,"height":600,"w":476,"h":238,"distinct":277},{"width":384,"height":238,"w":384,"h":238,"distinct":277},{"width":320,"height":500,"w":384,"h":600,"distinct":277}]. Encaixe da camada de mesa sem corte em todos os casos, erro relativo de escala abaixo de 0,8% por arredondamento. 201 arquivos anteriores preservados byte a byte, salvo índice e relatório anterior. A simulação não representa a composição real no navegador nem aprovação visual.
+
+## Homologação concluída
+Run 46822401586 e Pages 46822398664 concluídos com sucesso. Cenários ainda provisórios por decisão do usuário.
