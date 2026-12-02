@@ -10,3 +10,6 @@ Base a8439340b99c504633e297556fb61219fd824cf9. M1.2.4 homologada no run 46806851
 Canecas e livro próximos aos respectivos participantes, sem invadir slots de miniaturas. Biombo legível em escala pequena. Teste de máscaras dos adereços, 192 composições por viewport e regressões. CI e aprovação estética pendentes. Nenhuma alteração oficial, mecânicas, salvamentos ou AMSI; arte por código, sem imagens geradas.
 
 Auditoria inicial de raster simulado com as funções reais de desenho: 4/4 adereços com pixels opacos, 0 pixels fora da elipse do tampo (tolerância geométrica de 2%), 0 pixels nos cinco retângulos reservados às miniaturas. [{"name":"screen","count":1000,"hits":0,"outside":0},{"name":"gmMug","count":108,"hits":0,"outside":0},{"name":"playerMug","count":108,"hits":0,"outside":0},{"name":"book","count":126,"hits":0,"outside":0}]. Módulos scene e lab copiados byte a byte para a nova versão; mobiliário compartilhado. 194 arquivos anteriores preservados integralmente, exceto índice e relatório anterior. Chromium pendente.
+
+## Homologação concluída
+Run 46820935499: sucesso (615 verificações, 480 poses). Pages 46820933044: sucesso. Usuário aprovou visualmente e autorizou M1.2.5.

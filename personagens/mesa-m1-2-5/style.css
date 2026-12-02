@@ -1,0 +1,3 @@
+@import url('../mesa-m1-2-3/style.css');
+/* The world fills the arena; the canvas's backing dimensions follow the arena ratio. */
+.stage.arena #scene{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;object-fit:fill;image-rendering:pixelated}
