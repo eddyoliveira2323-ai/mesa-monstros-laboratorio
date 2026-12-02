@@ -1,0 +1,16 @@
+# 04 — Registro de decisões, riscos e retomada
+## Checkpoint 02/12/2026
+- D: usuário aprovou composição individual, mesa/objetos, painel lateral, calendário em destaque, linguagem modular; cenário da vila ficou provisório. C2.6, E2 e v1.0 homologados; M1.2.5.1 tecnicamente homologada, sem confirmação estética específica após publicação.
+- D: handoff principal III recebido; oito arquivos narrativos integralmente lidos, HEAD 96ce106570ed8479eff7f9c2d5fe205c2305ca2e sem atualização posterior. Dez arquivos SACE recuperados e consultados em aspectos artísticos, HEAD b16a00e19a3a864976153eed3e4aed94459fb522. Consultar revisões futuras antes de produzir.
+- E: M1.2.5.1 run 46905623350: 710 verificações e 480 poses, mais regressões M1 (55), M1.1 (110), M1.2 (130), HUD 480 casos/6 limites, diálogo 6 caminhos/18 transições/4 rejeições. Pages 46905621237 sucesso. Código base f4a1869d52b6f6d14bf246d7a3f7ed618aa5efa6.
+- A: óculos claros ausentes, perfil Mestra de combate antigo, Toren/Lia fixtures de raças divergentes; não substituir em versões históricas. Arte de retratos, catálogo de NPCs, roupa e expressões finais, mapa, circulação, interior, crescimento e rotinas em aberto.
+- A: não há validação de geografia final, velocidade real, desempenho em aparelhos físicos nem integração de animações com SACE. Fonte do SACE atual diferencia D/P/E/A; manter física e lógica independentes.
+- P: MAP-00 proposto como próximo pacote; definição de nome/ordem e métricas experimentais é proposta da frente artística, não autorização narrativa. M1.2.5.2 pequena adequação de identidade separada. Aguardar autorização de produção.
+## Regras de manutenção
+1. Ler HEAD atual dos três repositórios/branches antes de cada conjunto relevante. Registrar SHA fixo e link móvel, arquivo alterado, motivo, teste real vs simulado, CI e aprovação visual separadamente.
+2. Preservar arquivos versionados e histórico; novos protótipos em versões próprias, atualizar índice e relatório. Usar commit incremental com verificação de HEAD; não sobrescrever trabalho paralelo.
+3. Em caso de divergência narrativa/territorial/mecânica, registrar proposta aqui e encaminhar à Conversa principal III, aguardar aprovação; não mudar caderno canônico por conta própria.
+4. Não alterar main oficial, AMSI, salvamentos, regras, fórmulas SACE, publicação oficial nem integração sem autorização específica. Laboratório isolado, dados simulados, compatibilidade desktop/mobile. Nenhuma atividade em segundo plano prometida.
+5. Ao fechar etapa, atualizar README deste caderno, inventário, arquivo temático e registro, com links/commits/limitações/próximo passo. Se falha CI, registrar diagnóstico e correção em nova versão; não declarar sucesso pendente.
+## Retomada em nova conversa
+"Sou a frente artística de Mesa & Monstros. Leia integralmente docs/arte do repositório mesa-monstros-laboratorio, confira HEAD, consulte caderno narrativo e SACE atualizados pelos links do README. Abra o último relatório e Actions. Preserve todas as versões aprovadas, não reinicie nem integre ao oficial. Continue apenas o pacote autorizado pelo usuário, registrando D/P/A/E, evidências, pendências e próximo passo. Prototipar por código; não gerar imagens avulsas. Próximo pacote proposto no checkpoint: MAP-00, planta navegável, aguarda aprovação."
