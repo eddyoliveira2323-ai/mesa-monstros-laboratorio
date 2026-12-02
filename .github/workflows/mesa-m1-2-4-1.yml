@@ -1,0 +1,38 @@
+name: Mesa M1.2.4.1 — validação visual
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'personagens/mesa-m1-2-4-1/**'
+      - 'personagens/mesa-m1-2-4/**'
+      - 'personagens/mesa-m1-2-3/**'
+      - 'personagens/mesa-m1-2-2-1/**'
+      - 'personagens/mesa-m1-2-2/**'
+      - 'personagens/mesa-m1-2/**'
+      - 'personagens/mesa-m1-2-1/**'
+      - 'personagens/mesa-m1/scene.mjs'
+      - 'personagens/mesa-m1-1/world.mjs'
+      - 'personagens/mesa-m1-2-4-1.html'
+      - 'tests/mesa-m1-2-4-1-browser.mjs'
+      - 'tests/mesa-m1-2-3.mjs'
+      - '.github/workflows/mesa-m1-2-4-1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/mesa-m1-browser.mjs
+      - run: node tests/mesa-m1-1-browser.mjs
+      - run: node tests/mesa-m1-2-browser.mjs
+      - run: node tests/mesa-m1-2-2-state.mjs
+      - run: node tests/mesa-m1-2-3.mjs
+      - run: node tests/mesa-m1-2-4-1-browser.mjs

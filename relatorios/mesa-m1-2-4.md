@@ -6,3 +6,6 @@ Mantém mesa oval, dois participantes, coordenadas, poses modulares, miniaturas 
 Suítes cumulativas anteriores e M1.2.4 em Chromium, com comparação de raster dos encostos e 192 composições (16 subconjuntos, 2 visibilidades, 6 corpos) por resolução, cenário, escolhas e recursos invariáveis. Aguardam resultado de navegador e avaliação estética. Próxima etapa M1.2.5 trata adaptação e acabamento de cenário, não incluída agora.
 
 Auditoria raster simulada usando os módulos reais: 192/192 composições válidas e diferentes da base. Encosto frontal na faixa de 24×12 pixels acima do assento: 288 pixels opacos antes, 16 depois (94.4% menos cobertura nessa faixa; não equivale a contagem direta de pixels do corpo). 187 arquivos anteriores preservados byte a byte, salvo índice e relatório M1.2.3. Simulação não substitui avaliação estética nem navegador real.
+
+## Homologação concluída
+Run 46806851109 e Pages 46806849948 concluídos com sucesso.
