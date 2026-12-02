@@ -24,3 +24,7 @@ MAP-00 homologado: run 46976610724 (112 casos, 8.296 células de rotas; 65 verif
 
 ## MAP-00.1
 [Exploração](https://eddyoliveira2323-ai.github.io/mesa-monstros-laboratorio/mapa/map-00-1.html), [relatório](../../relatorios/map-00-1.md), world-view.mjs e lab.mjs; modelo MAP-00 intacto, câmera próxima e profundidade. CI pendente.
+
+
+## MAP-00.1.1 — aproximação experimental (02/12/2026)
+D: usuário não aprovou a MAP-00.1 visualmente e solicitou câmera mais próxima, em referência à exploração de Stardew Valley. P: protótipo separado com cinco zooms 1,875×/2,5×/3,75×/5×/6,25×; padrão 5× para avaliação, não definitivo. Botão rápido e painel de testes sincronizados; mapa geral independente. Reutiliza integralmente modelo, renderizador, controles e assets anteriores, sem alteração física de escala, velocidade, colisões ou geografia. E: MAP-00.1 anterior homologada no [run 46990468199](https://github.com/eddyoliveira2323-ai/mesa-monstros-laboratorio/actions/runs/46990468199). A: MAP-00.1.1 CI, Pages, avaliação visual e legibilidade em celular pendentes. [Laboratório](../../mapa/map-00-1-1.html) · [relatório](../../relatorios/map-00-1-1.md). MAP-00.2 permanece em espera até decisão estética. Main oficial intacta (42b01986473a83e51bd61fc83c62bf73ab95fcfc).

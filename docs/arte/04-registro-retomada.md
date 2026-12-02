@@ -27,3 +27,7 @@ MAP-00 homologado em 46976610724; 65 verificações Chromium. Usuário prefere p
 
 ## MAP-00.1 — execução
 Usuário autorizou iniciar perspectiva próxima e regiões segmentadas. MAP-00.1 implementada, CI e aprovação visual pendentes. [Relatório](../../relatorios/map-00-1.md). Próximo MAP-00.2, transições experimentais fazenda/aldeia/bosque; preservar modelo/arte anteriores, sem integração oficial. Cabeças verificadas: narrativa 96ce106570ed8479eff7f9c2d5fe205c2305ca2e, SACE b16a00e19a3a864976153eed3e4aed94459fb522, main oficial 42b01986473a83e51bd61fc83c62bf73ab95fcfc.
+
+
+## MAP-00.1.1 — aproximação experimental (02/12/2026)
+D: usuário não aprovou a MAP-00.1 visualmente e solicitou câmera mais próxima, em referência à exploração de Stardew Valley. P: protótipo separado com cinco zooms 1,875×/2,5×/3,75×/5×/6,25×; padrão 5× para avaliação, não definitivo. Botão rápido e painel de testes sincronizados; mapa geral independente. Reutiliza integralmente modelo, renderizador, controles e assets anteriores, sem alteração física de escala, velocidade, colisões ou geografia. E: MAP-00.1 anterior homologada no [run 46990468199](https://github.com/eddyoliveira2323-ai/mesa-monstros-laboratorio/actions/runs/46990468199). A: MAP-00.1.1 CI, Pages, avaliação visual e legibilidade em celular pendentes. [Laboratório](../../mapa/map-00-1-1.html) · [relatório](../../relatorios/map-00-1-1.md). MAP-00.2 permanece em espera até decisão estética. Main oficial intacta (42b01986473a83e51bd61fc83c62bf73ab95fcfc).
