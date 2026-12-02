@@ -1,0 +1,22 @@
+name: MAP-00.1 — perspectiva de exploração
+on:
+  push:
+    branches: [main]
+    paths: ['mapa/map-00-1/**', 'mapa/map-00-1.html', 'tests/map-00-1*.mjs', '.github/workflows/map-00-1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/map-00.mjs
+      - run: node tests/map-00-1.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/map-00-1-browser.mjs

@@ -24,3 +24,6 @@
 Usuário autorizou MAP-00 e adicionou braço/lago da fazenda, rio do bosque, ponte improvisada reformável e possibilidade de lago junto à mina. Diretrizes costeiras preservadas. Protótipo [MAP-00](../../mapa/map-00.html) e [relatório](../../relatorios/map-00.md); 112 casos de rota, 8.296 células verificadas em V8, CI e avaliação visual pendentes. Próximo: testar circulação e proporções antes de MAP-01. Comunicar adendo à principal III; não alterar oficial. Óculos Mestra e C3.1 permanecem independentes.
 
 MAP-00 homologado em 46976610724; 65 verificações Chromium. Usuário prefere perspectiva da fazenda oficial em vez de planta vista diretamente de cima. Próxima proposta MAP-00.1 (ver território e roteiro); preservar modelo, mapa geral e geografia. Sem alteração de código nesta revisão.
+
+## MAP-00.1 — execução
+Usuário autorizou iniciar perspectiva próxima e regiões segmentadas. MAP-00.1 implementada, CI e aprovação visual pendentes. [Relatório](../../relatorios/map-00-1.md). Próximo MAP-00.2, transições experimentais fazenda/aldeia/bosque; preservar modelo/arte anteriores, sem integração oficial. Cabeças verificadas: narrativa 96ce106570ed8479eff7f9c2d5fe205c2305ca2e, SACE b16a00e19a3a864976153eed3e4aed94459fb522, main oficial 42b01986473a83e51bd61fc83c62bf73ab95fcfc.
