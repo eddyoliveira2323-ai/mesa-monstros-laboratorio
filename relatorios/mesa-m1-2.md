@@ -8,3 +8,6 @@ Caderno SACE: docs/combat-sace-design-v1/docs/design/combate-sace; controle de u
 Reexecutar M1, M1.1 e M1.2 nas cinco resoluções; 32 configurações de roster (16 subconjuntos × visibilidade), 256 estados ambientais por viewport, preservação das posturas e seleção. Verificar 2 assentos constantes, até 5 miniaturas, nenhuma peça Mestra, ocultação sem perda de seleção. CI pendente.
 
 Auditoria local simulada com renderizadores reais: 32/32 configurações, 17 composições distintas (16 grupos visíveis e um oculto); 256 combinações de quadro/assento/roster; alterações de contratação confinadas à região das miniaturas; 256/256 estados ambientais e 121 fundos distintos, primeiro plano preservado; 3 entradas inválidas rejeitadas. 152 arquivos anteriores idênticos; módulo M1 exclusivamente exporta primitivas existentes. Renderização de navegador e avaliação estética ainda pendentes.
+
+## Homologação concluída
+M1.2, M1.1 e M1: sucesso nos runs 46789750915, 46789750905 e 46789751032. Publicação 46789749689 concluída.
