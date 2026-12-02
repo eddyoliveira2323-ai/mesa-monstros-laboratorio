@@ -84,3 +84,6 @@ export function drawScene(c,scratch,selected='a4',frame=0,opts={},background=flo
  for(const s of SEATS.slice(1))draw(s);
  const s=SEATS.find(s=>s.id===selected);if(s){rect(c,'#f4d58a',s.x-3,s.y-33,7,2);rect(c,'#f4d58a',s.x-2,s.y-31,5,1);rect(c,'#f4d58a',s.x,s.y-30,1,2);}
 }
+
+// Furniture primitives reused by the individual-table prototype.
+export {chair,ellipse};

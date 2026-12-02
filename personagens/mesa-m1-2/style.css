@@ -1,0 +1,9 @@
+@import url('../mesa-m1-1/style.css');
+.seats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.party{border-top:1px solid #526052;margin-top:8px;padding-top:7px}.party h2{margin-bottom:4px}
+.show-party,.hirelings label{display:flex;align-items:center;gap:5px;min-height:26px;font-size:12px}
+input[type=checkbox]{accent-color:#d7b477;width:15px;height:15px;margin:0}
+.hirelings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px}
+.hirelings label{min-width:0}
+#partyCount{font-size:11px;margin:4px 0 0}
+@media(max-width:600px){.hirelings{grid-template-columns:repeat(2,minmax(0,1fr))}}

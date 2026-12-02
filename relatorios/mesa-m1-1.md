@@ -6,3 +6,6 @@ Canvas de mundo cacheado (redesenhado somente ao mudar seleção), canvas transp
 Reexecutar M1 e M1.1 em cinco viewports; 256 combinações por viewport, fundo totalmente opaco e foreground invariável; seleção, controles interiores, restauração de estado, poses originais e ausência de erros. Resultados Chromium pendentes.
 
 Auditoria em raster simulado: 256/256 combinações ambientais, 121 fundos distintos (por região: {"village":52,"forest":52,"dungeon":1,"mountains":16}), todos opacos; primeiro plano invariável em todas as combinações (24630 pixels opacos). 24/24 composições M1 padrão comparadas pixel a pixel sem diferenças. 145 arquivos anteriores preservados integralmente, exceto índice, relatório M1 e adição retrocompatível do callback de fundo. Testes Chromium pendentes.
+
+## Homologação
+Runs 46771079563 e 46771079560: sucesso. Publicação 46771079532: sucesso. Próxima etapa M1.2 autorizada pelo usuário, com separação dos participantes e personagens contratados.
