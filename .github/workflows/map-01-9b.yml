@@ -1,0 +1,63 @@
+name: MAP-01.9B — laranjeira
+on:
+  push:
+    branches: [main]
+    paths: ['mapa/map-01-9b/**', 'mapa/map-01-9b.html', 'tests/map-01-9b*.mjs', '.github/workflows/map-01-9b.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/map-00.mjs
+      - run: node tests/map-00-1.mjs
+      - run: node tests/map-00-1-1.mjs
+      - run: node tests/map-00-2.mjs
+      - run: node tests/map-00-2-1.mjs
+      - run: node tests/map-01.mjs
+      - run: node tests/map-01-1.mjs
+      - run: node tests/map-01-2.mjs
+      - run: node tests/map-01-3.mjs
+      - run: node tests/map-01-4.mjs
+      - run: node tests/map-01-4-1.mjs
+      - run: node tests/map-01-5.mjs
+      - run: node tests/map-01-5-1.mjs
+      - run: node tests/map-01-5-2.mjs
+      - run: node tests/map-01-5-3.mjs
+      - run: node tests/map-01-6.mjs
+      - run: node tests/map-01-7a.mjs
+      - run: node tests/map-01-7b.mjs
+      - run: node tests/map-01-7b-1.mjs
+      - run: node tests/map-01-7b-2.mjs
+      - run: node tests/map-01-7c.mjs
+      - run: node tests/map-01-7c-1.mjs
+      - run: node tests/map-01-7c-2a.mjs
+      - run: node tests/map-01-7c-2b.mjs
+      - run: node tests/map-01-7c-2c.mjs
+      - run: node tests/map-01-8a.mjs
+      - run: node tests/map-01-8b.mjs
+      - run: node tests/map-01-8c.mjs
+      - run: node tests/map-01-8c-1.mjs
+      - run: node tests/map-01-8c-2.mjs
+      - run: node tests/map-01-8d.mjs
+      - run: node tests/map-01-8d-1.mjs
+      - run: node tests/map-01-8d-2.mjs
+      - run: node tests/map-01-8d-3.mjs
+      - run: node tests/map-01-8d-4.mjs
+      - run: node tests/map-01-8e.mjs
+      - run: node tests/map-01-8e-1.mjs
+      - run: node tests/map-01-8e-2.mjs
+      - run: node tests/map-01-8e-3.mjs
+      - run: node tests/map-01-8f.mjs
+      - run: node tests/map-01-8f-1.mjs
+      - run: node tests/map-01-9a.mjs
+      - run: node tests/map-01-9b.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/map-01-9b-browser.mjs
