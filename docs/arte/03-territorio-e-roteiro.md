@@ -79,3 +79,7 @@ D: MAP-01.4.1 aprovada visualmente; CI [47024579994](https://github.com/eddyoliv
 
 ## MAP-01.5.1 — praia ampliada norte–sul
 D: usuário deseja espaço de eventos na praia e manteve largura leste–oeste. MAP-01.5 CI [47031611406](https://github.com/eddyoliveira2323-ai/mesa-monstros-laboratorio/actions/runs/47031611406) sucesso. P/E: [MAP-01.5.1](../../mapa/map-01-5-1.html), [relatório](../../relatorios/map-01-5-1.md). 180×55 (antes 180×23), +32 linhas ao sul, costa/cais deslocados, rio e caminho prolongados, reserva livre 32×24, marcação opcional. Quatro regiões preservadas. V8, assertions equivalentes: {"preserved":91440,"cells":131040,"event":3072,"views":121400,"portals":32,"paths":20,"coastSamples":5344,"river":896}. A: CI, Pages, avaliação visual, dimensões definitivas e custo real. Oficial intacto.
+
+
+## MAP-01.5.2 — acabamento da praia ampliada
+D: usuário aprovou dimensões MAP-01.5.1. P/E: [MAP-01.5.2](../../mapa/map-01-5-2.html), [relatório](../../relatorios/map-01-5-2.md). Caminho arenoso de contraste decrescente, areia com variações contínuas, ondas secundárias; reserva sem conchas no modo refinado mesmo com decoração ativa. Dimensões, colisões, cais, câmera e regiões preservados. V8, assertions equivalentes e Canvas simulado: {"cells":131040,"samples":116820,"event":3072,"draws":74336,"frames":55296,"protectedTiles":9100,"portals":32}. A: CI, Pages, avaliação visual e desempenho. Próximo vegetação baixa MAP-01.6, árvores derrubáveis animadas MAP-01.7. Oficial não alterado.
