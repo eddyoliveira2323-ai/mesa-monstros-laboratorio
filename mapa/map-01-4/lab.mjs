@@ -1,0 +1,59 @@
+import {W,H,TILE,T,SPEED,POINTS,makeMap,tile as worldTile,metrics} from '../map-00/model.mjs';
+import {buildRegions,REGIONS,PORTALS,regionAt,pointsFor,route,walk,canStand,camera,bounds,START,FARM_START} from '../map-01-3/regions.mjs';
+import {layersFor,drawDepth,GROUND_COLORS} from '../map-01/world-view.mjs';
+import {RASTER_SCALE,drawNaturalGround,drawWater} from './natural.mjs';
+import {groundRegions,navigationRegions,restoreSafe,visibleLayers} from '../map-01-3/inspection.mjs';
+import {sampler} from '../map-01-3/sampler.mjs';
+import {drawSprite} from '../../personagens/v1.0/renderer.mjs';
+import {DEFAULT_STATE} from '../../personagens/v1.0/palette.mjs';
+const $=id=>document.getElementById(id),canvas=$('map'),ctx=canvas.getContext('2d'),stage=canvas.parentElement,panel=$('labPanel');
+const ground=document.createElement('canvas'),gc=ground.getContext('2d'),overviewCanvas=document.createElement('canvas'),oc=overviewCanvas.getContext('2d');
+const sprite=document.createElement('canvas');sprite.width=32;sprite.height=40;const sc=sprite.getContext('2d'),actor={...DEFAULT_STATE,race:'human',body:'male',scarf:false};
+let original=buildRegions(),groundMaps=groundRegions(original),regions=groundMaps,state={...START},layers=[],overview=false,overviewDirty=true,path=null,auto=false,next=0,dir='down',frame=0,last=0,travel=0,transitions=0;
+const keys=new Set(),touch=new Set(),keyDir={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
+const current=()=>regions[state.region],opts=()=>({east:$('eastBridge').checked,forest:$('forestBridge').value});
+function clearMove(){keys.clear();touch.clear();}
+function cancel(){path=null;auto=false;next=0;}
+function resize(){const r=stage.getBoundingClientRect(),w=Math.max(1,Math.floor(r.width)),h=Math.max(1,Math.floor(r.height));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}ctx.imageSmoothingEnabled=false;}
+function refreshDestinations(){const d=$('destination');d.replaceChildren();for(const p of pointsFor(state.region)){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;d.append(o);}}
+function rebuild(){const m=current();ground.width=m.w*TILE*RASTER_SCALE;ground.height=m.h*TILE*RASTER_SCALE;gc.setTransform(RASTER_SCALE,0,0,RASTER_SCALE,-m.x*TILE*RASTER_SCALE,-m.y*TILE*RASTER_SCALE);drawNaturalGround(gc,groundMaps[m.id],$('collision').checked,$('lowDecor').checked,original[m.id],$('groundMode').value,sampler(groundMaps),$('hydroMode').value);layers=layersFor(original[m.id]);refreshDestinations();}
+function drawOverview(){if(!overviewDirty)return;const map=makeMap(opts());overviewCanvas.width=W*TILE;overviewCanvas.height=H*TILE;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){oc.fillStyle=GROUND_COLORS[worldTile(map,x,y)];oc.fillRect(x*TILE,y*TILE,TILE,TILE);}
+ oc.strokeStyle='#f7df98';oc.lineWidth=2;for(const m of Object.values(REGIONS))for(const [x,y,w,h] of bounds(m))oc.strokeRect(x*TILE,y*TILE,w*TILE,h*TILE);
+ overviewDirty=false;}
+function textAt(text,x,y){ctx.font='12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(text).width+12;ctx.fillStyle='#24312bee';ctx.fillRect(x-w/2,y-10,w,20);ctx.fillStyle='#f7e9c6';ctx.fillText(text,x,y);}
+function paint(moving=false){const m=current(),w=canvas.width,h=canvas.height;ctx.fillStyle='#192924';ctx.fillRect(0,0,w,h);ctx.imageSmoothingEnabled=false;
+ let v;if(overview){drawOverview();const z=Math.min(w/overviewCanvas.width,h/overviewCanvas.height);v={z,x:(w-overviewCanvas.width*z)/2,y:(h-overviewCanvas.height*z)/2};ctx.drawImage(overviewCanvas,v.x,v.y,overviewCanvas.width*z,overviewCanvas.height*z);
+ for(const [name,x,y] of [['FAZENDA DO JOGADOR',22,59],['ALDEIA',91,82],['BOSQUE',65,12],['FAZENDAS DOS MORADORES',25,109],['PRAIA',79,132],['EXPANSÃO LESTE',156,68]])textAt(name,v.x+x*TILE*z,v.y+y*TILE*z);
+ ctx.strokeStyle='#fff1ad';ctx.lineWidth=3;ctx.beginPath();ctx.arc(v.x+state.x*TILE*z,v.y+state.y*TILE*z,5,0,Math.PI*2);ctx.stroke();canvas.dataset.drawn='0';
+ }else{v=camera(w,h,m,state,Number($('zoom').value));const {x,y,z}=v;ctx.save();ctx.beginPath();for(const [a,b,c,d] of bounds(m))ctx.rect(x+a*TILE*z,y+b*TILE*z,c*TILE*z,d*TILE*z);ctx.clip();ctx.drawImage(ground,x+m.x*TILE*z,y+m.y*TILE*z,m.w*TILE*z,m.h*TILE*z);const water=drawWater(ctx,m,v,w,h,last,$('waterAnimation').checked,$('hydroMode').value);canvas.dataset.freshwater=String(water.freshwater);canvas.dataset.waterTiles=String(water.count);canvas.dataset.waterPhase=String(water.phase);
+ if(path){ctx.strokeStyle='#f7db7d';ctx.lineWidth=3;ctx.beginPath();path.forEach((p,i)=>{const a=x+p.x*TILE*z,b=y+p.y*TILE*z;i?ctx.lineTo(a,b):ctx.moveTo(a,b)});ctx.stroke();}
+ sc.clearRect(0,0,32,40);drawSprite(sc,dir,moving?'walk':'idle',frame%4,actor);canvas.dataset.drawn=String(drawDepth(ctx,visibleLayers(layers,$('volumes').checked),state,sprite,v,w,h));
+ for(const p of PORTALS.filter(p=>p.from===state.region)){const a=x+p.x*TILE*z,b=y+p.y*TILE*z;ctx.fillStyle='#f0d18b';ctx.beginPath();ctx.moveTo(a-p.dx*12-p.dy*8,b-p.dy*12-p.dx*8);ctx.lineTo(a+p.dx*8,b+p.dy*8);ctx.lineTo(a-p.dx*12+p.dy*8,b-p.dy*12+p.dx*8);ctx.closePath();ctx.fill();if(Math.hypot(p.x-state.x,p.y-state.y)<7)textAt(p.name,a-p.dx*65,b-p.dy*35-22);}
+ if($('labels').checked)for(const p of POINTS.filter(p=>regionAt(p.x,p.y)===state.region&&Math.hypot(p.x-state.x,p.y-state.y)<8)){const a=x+p.x*TILE*z,b=y+p.y*TILE*z;if(a>=0&&a<=w&&b>=0&&b<=h)textAt(p.name,a,b-22);}
+ ctx.restore();}
+ Object.assign(canvas.dataset,{region:state.region,x:state.x.toFixed(3),y:state.y.toFixed(3),overview:String(overview),zoom:String(v.z),requestedZoom:String(2.5*Number($('zoom').value)),transitions:String(transitions),east:String(m.east),forest:m.forest,groundWidth:String(ground.width/RASTER_SCALE),groundHeight:String(ground.height/RASTER_SCALE),rasterScale:String(RASTER_SCALE),groundMode:$('groundMode').value,hydroMode:$('hydroMode').value,volumes:String($('volumes').checked),lowDecor:String($('lowDecor').checked),originalCollision:String($('volumes').checked||$('collision').checked)});
+ if(!overview){const effective=Number(v.z.toFixed(3)),requested=2.5*Number($('zoom').value);$('zoomQuick').textContent='Zoom '+effective.toLocaleString('pt-BR',{maximumFractionDigits:3})+'×';$('zoomQuick').title=effective>requested+1e-3?'Aproximação mínima para preencher a tela; solicitada '+requested.toLocaleString('pt-BR')+'×':'Zoom selecionado';}
+ $('location').textContent=m.name;$('sceneTitle').textContent=m.name;$('position').textContent='Posição regional: '+Math.floor(state.x-m.x)+', '+Math.floor(state.y-m.y);
+}
+function setOverview(v){overview=v;$('overview').setAttribute('aria-pressed',String(v));$('follow').setAttribute('aria-pressed',String(!v));paint();}
+function setState(target,message){const changed=state.region!==target.region;state={region:target.region,x:target.x,y:target.y};cancel();if(changed)rebuild();$('routeTitle').textContent=current().name;$('routeStats').textContent=message;setOverview(false);}
+function selectRoute(run=false){const p=pointsFor(state.region).find(p=>p.id===$('destination').value);if(!p)return;path=route(current(),state,p);auto=run&&!!path;next=0;const result=metrics(path,Number($('scale').value));$('routeTitle').textContent=p.name;$('routeStats').textContent=result?result.tiles+' células · '+result.seconds.toFixed(1)+' s estimados'+(p.portal?' · atravesse a saída a pé.':''):'Sem acesso na região atual.';if(run)setOverview(false);paint();}
+function applyMode(){const prior=state;regions=navigationRegions(original,groundMaps,$('volumes').checked,$('collision').checked);cancel();state=restoreSafe(regions,state);if(prior.x!==state.x||prior.y!==state.y)$('routeStats').textContent='Posição ajustada para fora de um obstáculo original.';rebuild();paint();}
+function changeMap(){original=buildRegions(opts());groundMaps=groundRegions(original);overviewDirty=true;applyMode();}
+function update(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;let dx=0,dy=0;const input=new Set([...keys,...touch]);if(!panel.open){dx=Number(input.has('right'))-Number(input.has('left'));dy=Number(input.has('down'))-Number(input.has('up'));}
+ let speed=SPEED*dt/Number($('scale').value);
+ if(dx||dy){cancel();if(overview)setOverview(false);const d=Math.hypot(dx,dy);dx=dx/d*speed;dy=dy/d*speed;}
+ else if(auto&&path&&!panel.open){while(next<path.length&&Math.hypot(path[next].x-state.x,path[next].y-state.y)<.035)next++;if(next>=path.length){auto=false;$('routeStats').textContent+=' · Chegou ao destino.';}else{const p=path[next],d=Math.hypot(p.x-state.x,p.y-state.y),s=Math.min(d,speed);dx=(p.x-state.x)/d*s;dy=(p.y-state.y)/d*s;}}
+ const before=state;let moving=false;if(dx||dy){dir=Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up';const result=walk(regions,state,dx,dy,!auto);if(result.transition){transitions++;setState(result,'Entrou em '+REGIONS[result.region].name+'.');}else state=result;moving=before.region!==state.region||Math.hypot(state.x-before.x,state.y-before.y)>.0001;}
+ if(moving){travel+=dt;frame=Math.floor(travel/.14)%4;}else frame=0;paint(moving);requestAnimationFrame(update);}
+$('overview').onclick=()=>setOverview(true);$('follow').onclick=()=>setOverview(false);
+$('measure').onclick=()=>selectRoute();$('go').onclick=()=>{selectRoute(true);panel.close();};
+$('reset').onclick=()=>{clearMove();setState(FARM_START,'Retorno experimental à fazenda.');};
+for(const id of ['eastBridge','forestBridge'])$(id).onchange=changeMap;$('scale').onchange=()=>{cancel();selectRoute();};$('zoom').onchange=()=>paint();$('collision').onchange=applyMode;$('volumes').onchange=applyMode;$('lowDecor').onchange=()=>{rebuild();paint();};$('groundMode').onchange=()=>{rebuild();paint();};$('hydroMode').onchange=()=>{rebuild();paint();};$('waterAnimation').onchange=()=>paint();
+$('labToggle').onclick=()=>{clearMove();panel.showModal();$('labToggle').setAttribute('aria-expanded','true');};$('labClose').onclick=()=>panel.close();panel.addEventListener('close',()=>{$('labToggle').setAttribute('aria-expanded','false');$('labToggle').focus();});
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}};document.addEventListener('fullscreenchange',()=>{$('fullscreen').setAttribute('aria-pressed',String(!!document.fullscreenElement));});
+window.addEventListener('keydown',e=>{const k=keyDir[e.key]||keyDir[e.key.toLowerCase()];if(k&&!panel.open&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();keys.add(k);}});window.addEventListener('keyup',e=>{const k=keyDir[e.key]||keyDir[e.key.toLowerCase()];if(k)keys.delete(k);});window.addEventListener('blur',clearMove);document.addEventListener('visibilitychange',clearMove);
+for(const b of document.querySelectorAll('[data-dir]')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.add(b.dataset.dir);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>touch.delete(b.dataset.dir));}
+$('sample').onchange=()=>{const p=POINTS.find(p=>p.id===$('sample').value)||PORTALS.find(p=>p.id===$('sample').value);if(p){const target={region:p.from||regionAt(p.x,p.y),x:Math.floor(p.x)+.5,y:Math.floor(p.y)+.5};if(canStand(regions[target.region],target.x,target.y)){clearMove();setState(target,p.name+' · amostra de teste.');panel.close();}}$('sample').value='';};
+new ResizeObserver(()=>{resize();paint();}).observe(stage);resize();rebuild();paint();requestAnimationFrame(update);
