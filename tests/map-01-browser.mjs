@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright';
+const root=resolve(fileURLToPath(new URL('..',import.meta.url))),mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'};
+const server=createServer(async(req,res)=>{try{const f=resolve(root,'.'+new URL(req.url,'http://local').pathname);if(!f.startsWith(root+sep))throw Error('path');const data=await readFile(f);res.writeHead(200,{'Content-Type':mime[extname(f)]||'application/octet-stream'});res.end(data)}catch{res.writeHead(404);res.end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser,checks=0;
+try{browser=await chromium.launch({headless:true});for(const [width,height] of [[1366,768],[1920,1080],[390,780],[740,360],[320,640]]){const page=await browser.newPage({viewport:{width,height}}),errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto('http://127.0.0.1:'+server.address().port+'/mapa/map-01.html');const c=page.locator('#map');await page.waitForFunction(()=>document.querySelector('#map').dataset.region==='village');
+ assert.equal(await c.getAttribute('data-zoom'),'5');assert.equal(await c.getAttribute('data-ground-height'),'888');checks+=2;
+ const sample=async(id)=>{await page.locator('#labToggle').click();await page.locator('#sample').selectOption(id);await page.waitForFunction(()=>!document.querySelector('#labPanel').open);};
+ const noBlank=async()=>{const n=await c.evaluate(el=>{const g=el.getContext('2d'),{width:w,height:h}=el;let bad=0;for(const [x,y] of [[0,0],[w-1,0],[0,h-1],[w-1,h-1],[1,Math.floor(h/2)],[w-2,Math.floor(h/2)],[Math.floor(w/2),1],[Math.floor(w/2),h-2]]){const p=g.getImageData(x,y,1,1).data;if(p[0]===25&&p[1]===41&&p[2]===36)bad++;}return bad;});assert.equal(n,0);checks++;};
+ const cross=async(key,id)=>{await page.keyboard.down(key);await page.waitForFunction(id=>document.querySelector('#map').dataset.region===id,id);await page.keyboard.up(key);checks++;await noBlank();};
+ await noBlank();await sample('farm-east');await noBlank();assert.equal(await c.getAttribute('data-ground-width'),'352');checks++;await cross('ArrowRight','village');
+ await sample('village-west');await noBlank();await cross('ArrowLeft','farm');await sample('village-north');await noBlank();await cross('ArrowUp','forest');assert.equal(await c.getAttribute('data-ground-height'),'312');checks++;await sample('forest-south');await noBlank();await cross('ArrowDown','village');
+ assert.equal(await c.getAttribute('data-transitions'),'4');assert.equal(await c.getAttribute('data-zoom'),'5');checks+=2;
+ await page.locator('#overview').click();assert.equal(await c.getAttribute('data-overview'),'true');await page.locator('#follow').click();assert.equal(await c.getAttribute('data-overview'),'false');checks+=2;
+ await page.locator('#zoomQuick').click();assert.equal(await c.getAttribute('data-zoom'),'6.25');checks++;await noBlank();
+ for(const id of ['farm-east','village-west','village-north','forest-south']){await sample(id);for(const z of ['.75','1','1.5','2','2.5']){await page.locator('#labToggle').click();await page.locator('#zoom').selectOption(z);await page.locator('#labClose').click();await noBlank();}}
+ await sample('mine');assert.equal(await c.getAttribute('data-region'),'forest');await sample('beach');assert.equal(await c.getAttribute('data-region'),'village');checks+=2;
+ await page.locator('#reset').click();assert.equal(await c.getAttribute('data-region'),'farm');assert.equal(await c.getAttribute('data-x'),'39.500');checks+=2;
+ await sample('farmpond');assert.equal(await c.getAttribute('data-raster-scale'),'2');assert.ok(Number(await c.getAttribute('data-water-tiles'))>0);checks+=2;
+ const phase=await c.getAttribute('data-water-phase');await page.waitForFunction(p=>document.querySelector('#map').dataset.waterPhase!==p,phase);checks++;
+ await page.locator('#labToggle').click();await page.locator('#waterAnimation').uncheck();await page.locator('#labClose').click();assert.equal(await c.getAttribute('data-water-phase'),'0');await noBlank();checks++;
+ await sample('pier');assert.ok(Number(await c.getAttribute('data-water-tiles'))>0);checks++;
+ assert.deepEqual(errors,[]);checks++;await page.close();}
+ console.log(JSON.stringify({checks}));}finally{await browser?.close();server.close();}
