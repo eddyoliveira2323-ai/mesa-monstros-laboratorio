@@ -460,3 +460,13 @@ Base 931d933d48b82ba300b7a85a0b3c2d21190d5411. Usuário aprovou visualmente o pi
 Testes de limites raster, determinismo, contraste sazonal, entrada, rota e regressões; Chromium com comparação e capturas. CI e Pages da nova etapa pendentes. Avaliação visual necessária.
 
 Próxima sessão: Mercado de Nilo, após aprovação da taverna.
+
+
+# MAP-03.1D.1 — refinamento da taverna
+
+Base 6a0f1cac8a6efb1bf09a1f36efb95ea957a2be70. Usuário aprovou direção de MAP-03.1D, mas pediu mais largura e detalhes. CI anterior Node e Chromium concluída com sucesso ([run](https://github.com/eddyoliveira2323-ai/mesa-monstros-laboratorio/actions/runs/47426824668)).
+
+- Lote Cora: x58→56, largura 14→16 células (112→128 px, +14,3%), altura 10 inalterada; entrada x65/y74 e limite leste mantidos. Alteração restrita a 20 células de implantação a oeste; planta e demais edifícios preservados. Paisagismo autoral acompanha o novo lote, omite posições inválidas. Comparações anteriores mantém entrada alinhada, mesmo terreno ampliado.
+- Arte redesenhada, não esticada: alpendre maior, três pilares, duas janelas, banco, caixas, barris; frontão central e cobertura com cumeeira detalhada, vigas cruzadas, venezianas, toldo com acabamento de tecido, vasos floridos, soleira e iluminação. Raster 256×192, quatro estações, cache.
+- Testes de limites raster, determinismo, 20 células, igualdade de terreno fora da expansão, outros lotes, todas as rotas de entrada e Chromium preparados. CI/Pages pendentes. Não presume avaliação visual, sem alteração no jogo oficial.
+- Próxima sessão: Mercado de Nilo apenas após aprovação estética e técnica do refinamento.

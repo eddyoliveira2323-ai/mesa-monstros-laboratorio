@@ -1,0 +1,59 @@
+name: MAP-03.1D.1 — taverna ampliada
+on:
+  push:
+    branches: [main]
+    paths: ['mapa/map-03-1d-1/**', 'mapa/map-03-1d-1.html', 'tests/map-03-1d-1*.mjs', '.github/workflows/map-03-1d-1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node --experimental-vm-modules tests/map-03-1d-1-startup.mjs
+      - run: node tests/map-01-9f.mjs
+      - run: node tests/map-02-1.mjs
+      - run: node tests/map-02-2.mjs
+      - run: node tests/map-02-3.mjs
+      - run: node tests/map-02-4.mjs
+      - run: node tests/map-02-5.mjs
+      - run: node tests/map-02-6.mjs
+      - run: node tests/map-02-7.mjs
+      - run: node tests/map-02-8.mjs
+      - run: node tests/map-02-8-1.mjs
+      - run: node tests/map-02-8-2.mjs
+      - run: node tests/map-02-8-3.mjs
+      - run: node tests/map-02-9.mjs
+      - run: node tests/map-02-9-1.mjs
+      - run: node tests/map-02-9-2.mjs
+      - run: node tests/map-02-10.mjs
+      - run: node tests/map-02-10-1.mjs
+      - run: node tests/map-02-10-2.mjs
+      - run: node tests/map-02-10-3.mjs
+      - run: node tests/map-03-1.mjs
+      - run: node tests/map-03-1a.mjs
+      - run: node tests/map-03-1b.mjs
+      - run: node tests/map-03-1c.mjs
+      - run: node tests/map-03-1d.mjs
+      - run: node tests/map-03-1d-1.mjs
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/map-03-1d-1-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: map-03-1d-1-evidencias
+          path: artifacts/map-03-1d-1
+          if-no-files-found: ignore
