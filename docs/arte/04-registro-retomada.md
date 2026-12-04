@@ -514,3 +514,16 @@ Base e44dc53f4e29ae906270a56d71c8d3e9fbe3e52a. Usuário pediu preservar volumes 
 - Taverna: telhado vermelho principal e extensões laterais de cumeeira mais baixa, beiral frontal contínuo, encontro sombreado entre águas, cobertura marrom de alpendre com planos distintos. Mercado: cobertura verde principal com geometria de quatro águas simplificada, face lateral mais escura, extensão direita mais baixa encaixada sob a principal. Beiral contínuo, sem friso solto entre massas.
 - Mantém porta, frontão, decoração, dimensões, entradas, geometria, rotas e colisões. Ajuste localizado na altura das paredes sob as coberturas; sem alteração do oficial. Comparação direta com os telhados anteriores em cada seletor.
 - Quatro estações, determinismo, limites de raster e testes cumulativos Node/Chromium. A aparência depende de avaliação visual; CI/Pages pendentes.
+
+
+# MAP-03.2.3A — fachadas livres, etapa 1 da revisão de proporções
+
+Base 43e7a01a59b86ee902f8f7093b812cfda7da0d05; CI anterior Node e Chromium aprovada (47440382016). Usuário autorizou iniciar o diagnóstico e correção em etapas; capturas indicam cerejeiras ocultando os dois edifícios.
+
+## Entrega
+- Identificação por projeção conservadora de copas em primeiro plano sobre Cora e Nilo; deslocamento real das células de árvore para áreas verdes laterais ou posteriores. Seleção determinística de destinos com espaço livre, distância de troncos, acesso, reserva cívica, entradas e portais. Regra de proteção visual para todos os lotes no destino.
+- Preserva quantidade, espécie, variante e pose de cada árvore movida. Não altera árvores fora do grupo selecionado, carvalho central, terrenos de outras regiões, edifícios, caminhos ou jogo oficial. Paisagismo é recalculado pelas regras existentes, portanto alguns adornos podem reaparecer ou mudar em função das células liberadas.
+- Controle comparativo no painel; reinicia registros experimentais locais ao mudar a distribuição. Relatório de coordenadas exposto no canvas e registrado pelo teste Node. Capturas Chromium antes/depois.
+
+## Pendências
+A confirmar na CI: posições efetivas nas quatro configurações, rotas e preservação de espécies. Avaliação visual necessária. Não foram alteradas ainda as proporções dos edifícios: etapa seguinte inclui telhado/frontão, placa, chaminé, alpendre e toldo.
