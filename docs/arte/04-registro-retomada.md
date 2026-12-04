@@ -505,3 +505,12 @@ Base f006f96fb2e4dcdb571de0392f4a8d963826b1f9. CI anterior Node e Chromium aprov
 - Mantém 13×9 células e raster 208×176, quatro estações. Comparação direta com MAP-03.2 e volume provisório. Taverna, geometria, colisões, paisagismo, praça e jogo oficial preservados.
 - Testes de limites, determinismo, igualdade da comparação com versão anterior, rotas dos 13 lotes e Chromium. CI/Pages pendentes; avaliação visual necessária.
 - Próxima sessão: Casa Administrativa de Aldren, após aprovação do mercado.
+
+
+# MAP-03.2.2 — coberturas integradas
+
+Base e44dc53f4e29ae906270a56d71c8d3e9fbe3e52a. Usuário pediu preservar volumes em alturas distintas e aproximar as coberturas das referências de taverna e mercado, em vez de uniformizá-las.
+
+- Taverna: telhado vermelho principal e extensões laterais de cumeeira mais baixa, beiral frontal contínuo, encontro sombreado entre águas, cobertura marrom de alpendre com planos distintos. Mercado: cobertura verde principal com geometria de quatro águas simplificada, face lateral mais escura, extensão direita mais baixa encaixada sob a principal. Beiral contínuo, sem friso solto entre massas.
+- Mantém porta, frontão, decoração, dimensões, entradas, geometria, rotas e colisões. Ajuste localizado na altura das paredes sob as coberturas; sem alteração do oficial. Comparação direta com os telhados anteriores em cada seletor.
+- Quatro estações, determinismo, limites de raster e testes cumulativos Node/Chromium. A aparência depende de avaliação visual; CI/Pages pendentes.
