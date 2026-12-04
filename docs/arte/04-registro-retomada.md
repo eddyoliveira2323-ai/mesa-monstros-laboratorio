@@ -402,3 +402,12 @@ D: usuário autorizou avanço após MAP-02.10.3, iniciando arquitetura individua
 
 ### Evidência real — MAP-03.1
 Implementação a12ccf718f7305447a4019ccb825b21a5fd016ec. [CI 47403276826](https://github.com/eddyoliveira2323-ai/mesa-monstros-laboratorio/actions/runs/47403276826), Node 145287103879 aprovado: 69 módulos ligados, 86.485 asserções (incluem coordenadas de desenho), 47.882 operações simuladas, quatro estações, determinismo e limites do raster 112×96, entrada alinhada, lote 14×10 e 13 edifícios preservados. Regressão cumulativa aprovada. [Pages 47403274693](https://github.com/eddyoliveira2323-ai/mesa-monstros-laboratorio/actions/runs/47403274693) sucesso; CI geral in_progress/pendente na consulta. Arte exterior sujeita a avaliação visual; nenhum interior ou sistema comercial implementado. Oficial intacto.
+
+
+## MAP-03.1A — sessão 1 da aproximação artística
+D: usuário autorizou produção em sessões, com referência visual da vila enviada em 04/12. P/E: - Alvenaria com capstones, juntas, duas fiadas e embasamento; escadas contínuas de três células em ambas as entradas existentes.
+- Flores agrupadas nas dez células de flores já existentes, com tratamento sazonal; resolução de detalhe de meio pixel mundial na camada de chão 2×.
+- Medalhão plano de pedra com folha, anel segmentado e quatro losangos, dentro da reserva de feira de 91 células.
+- Comparação direta via checkbox. A taverna, a árvore, os 13 lotes, as rotas, as colisões, os portais e a paisagem anterior permanecem inalterados. Não foram adicionados objetos interativos ou sistemas de colheita.
+
+A: CI/Pages e aprovação visual pendentes. [Laboratório](../../mapa/map-03-1a.html) · [Relatório](../../relatorios/map-03-1a.md).
