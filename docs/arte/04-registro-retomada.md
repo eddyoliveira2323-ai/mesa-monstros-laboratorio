@@ -470,3 +470,14 @@ Base 6a0f1cac8a6efb1bf09a1f36efb95ea957a2be70. Usuário aprovou direção de MAP
 - Arte redesenhada, não esticada: alpendre maior, três pilares, duas janelas, banco, caixas, barris; frontão central e cobertura com cumeeira detalhada, vigas cruzadas, venezianas, toldo com acabamento de tecido, vasos floridos, soleira e iluminação. Raster 256×192, quatro estações, cache.
 - Testes de limites raster, determinismo, 20 células, igualdade de terreno fora da expansão, outros lotes, todas as rotas de entrada e Chromium preparados. CI/Pages pendentes. Não presume avaliação visual, sem alteração no jogo oficial.
 - Próxima sessão: Mercado de Nilo apenas após aprovação estética e técnica do refinamento.
+
+
+# MAP-03.1D.2 — porta e frontão da taverna
+
+Base fbf98844170f710fda34d903536a9efe4f640467. CI MAP-03.1D.1 aprovada ([run](https://github.com/eddyoliveira2323-ai/mesa-monstros-laboratorio/actions/runs/47429287818)). Usuário questionou a entrada nos edifícios e solicitou melhoria da porta e das tábuas ao redor da janela superior (captura enviada em 04/12).
+
+- Porta dupla de carvalho com arco, moldura de alvenaria, tábuas verticais individuais, variação de veio, ferragens, rebites e puxadores. Mantém eixo local 76 e soleira.
+- Frontão de enxaimel: travessa horizontal, montantes, escoras diagonais conectadas ao quadro, moldura da janela e peitoril. Textura discreta de madeira e reboco; evita vigas visualmente soltas. Restante da taverna preservado.
+- Reutiliza integralmente a geometria ampliada, paisagismo, rotas e colisões MAP-03.1D.1. Comparação com versão ampliada anterior e versões mais antigas.
+- Proposta para etapa própria de interiores: conservar entrada exterior (65,74), definir interação contextual, destino interno, retorno seguro, regras de acesso e estado da transição. Nesta versão não há entrada funcional, interior, interação ou persistência nova. Decisão de cronograma sujeita à concordância do usuário.
+- Testes de raster, determinismo e rotas preparados; CI/Pages pendentes; jogo oficial intacto.
