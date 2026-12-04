@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
+      - run: node --experimental-vm-modules tests/map-02-5-startup.mjs
       - run: node tests/map-01-9f.mjs
       - run: node tests/map-02-1.mjs
       - run: node tests/map-02-2.mjs

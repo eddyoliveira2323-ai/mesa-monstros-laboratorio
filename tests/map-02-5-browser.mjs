@@ -5,12 +5,12 @@ import {resolve,extname,sep} from 'node:path';
 import {chromium} from 'playwright';
 const root=process.cwd(),out=resolve(root,'artifacts/map-02-5');await mkdir(out,{recursive:true});
 const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.png':'image/png'};
-const server=createServer(async(req,res)=>{try{const p=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(root+sep))throw Error();res.writeHead(200,{'Content-Type':types[extname(p)]||'application/octet-stream'});res.end(await readFile(p));}catch{res.end();}});
+const server=createServer(async(req,res)=>{try{const p=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(root+sep))throw Error();res.writeHead(200,{'Content-Type':types[extname(p)]||'application/octet-stream'});res.end(await readFile(p));}catch{res.statusCode=404;res.end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));let b;const results=[];
 try{b=await chromium.launch({headless:true});for(const [width,height] of [[1920,1080],[1366,768],[740,360],[390,780],[320,640]]){
- const page=await b.newPage({viewport:{width,height}}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ const page=await b.newPage({viewport:{width,height}}),errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400&&/\.(mjs|js)(\?|$)/.test(r.url()))errors.push(r.status()+' '+r.url());});
  await page.goto('http://127.0.0.1:'+server.address().port+'/mapa/map-02-5.html');const map=page.locator('#map');
- await page.waitForFunction(()=>document.querySelector('#map').dataset.historicOak==='true');assert.equal(await map.getAttribute('data-region'),'village');assert.ok(Number(await map.getAttribute('data-plaza-tiles'))>100);
+ await page.waitForFunction(()=>['ready','error'].includes(document.querySelector('#map').dataset.startup),null,{timeout:15000});assert.equal(await map.getAttribute('data-startup'),'ready',errors.join('\n'));await page.waitForFunction(()=>document.querySelector('#map').dataset.historicOak==='true');assert.ok(Number(await map.getAttribute('data-drawn'))>1);assert.equal(await map.getAttribute('data-region'),'village');assert.ok(Number(await map.getAttribute('data-plaza-tiles'))>100);
  const open=()=>page.locator('#labToggle').click(),close=()=>page.locator('#labClose').click();
  assert.equal(await map.getAttribute('data-volumes'),'true');assert.ok(Number(await map.getAttribute('data-building-count'))>=12);await open();await page.locator('#buildingLabels').check();await page.locator('#townView').click();if(width===1366)await page.screenshot({path:out+'/town-labelled.png'});await open();await page.locator('#buildingLabels').uncheck();await close();
  for(const season of ['spring','summer','autumn','winter']){await open();await page.locator('#treeSeason').selectOption(season);await close();assert.equal(await map.getAttribute('data-tree-season'),season);if(width===1366)await page.screenshot({path:out+'/plaza-'+season+'.png'});}
