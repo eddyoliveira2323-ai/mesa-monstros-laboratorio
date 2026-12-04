@@ -481,3 +481,15 @@ Base fbf98844170f710fda34d903536a9efe4f640467. CI MAP-03.1D.1 aprovada ([run](ht
 - Reutiliza integralmente a geometria ampliada, paisagismo, rotas e colisões MAP-03.1D.1. Comparação com versão ampliada anterior e versões mais antigas.
 - Proposta para etapa própria de interiores: conservar entrada exterior (65,74), definir interação contextual, destino interno, retorno seguro, regras de acesso e estado da transição. Nesta versão não há entrada funcional, interior, interação ou persistência nova. Decisão de cronograma sujeita à concordância do usuário.
 - Testes de raster, determinismo e rotas preparados; CI/Pages pendentes; jogo oficial intacto.
+
+
+# MAP-03.2 — sessão 5: Mercado de Nilo
+
+Base b68ed4b6111a047288e45dc51bf716a7080498c6. Usuário aprovou visualmente a taverna MAP-03.1D.2; Node e Chromium anteriores aprovados ([CI](https://github.com/eddyoliveira2323-ai/mesa-monstros-laboratorio/actions/runs/47430510410)). Avanço autorizado.
+
+- Mercado original com telhado verde de telhas, frontão de enxaimel conectado, toldo vermelho/creme, vitrines abertas, bancas de produtos em cores distintas, placa de balança, barraca lateral com sombrinha, ânforas e caixas. Porta no eixo da entrada existente.
+- Implantação 13×9 células (104×72 px), raster 208×176, quatro estações e cache de quatro sprites. Neve nas coberturas; produtos exclusivamente decorativos, sem inventário, comércio, acesso ou interior.
+- Taverna MAP-03.1D.2 reutilizada sem alterações, agora dois prédios detalhados na camada de arquitetura. Seletor independente e botão Visitar mercado. Nenhuma mudança na geometria, colisões, caminhos, paisagismo ou oficial.
+- Testes de limites, determinismo, estações e rotas de todos os 13 lotes, comparações no Chromium e regressões anteriores. CI/Pages pendentes; avaliação estética necessária.
+
+Próxima sessão: Casa Administrativa de Aldren, depois de aprovar o mercado.
