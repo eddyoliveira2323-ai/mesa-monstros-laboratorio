@@ -1,0 +1,35 @@
+name: MAP-02.1 — praça e carvalho histórico
+on:
+  push:
+    branches: [main]
+    paths: ['mapa/map-02-1/**', 'mapa/map-02-1.html', 'tests/map-02-1*.mjs', '.github/workflows/map-02-1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/map-01-9f.mjs
+      - run: node tests/map-02-1.mjs
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/map-02-1-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: map-02-1-evidencias
+          path: artifacts/map-02-1
+          if-no-files-found: ignore
