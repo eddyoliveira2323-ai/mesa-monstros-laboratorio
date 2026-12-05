@@ -538,3 +538,13 @@ Base 1d78f81e150a2de666848dca83ac908becad6666. Usuário apontou telhado muito po
 - Reutiliza reposicionamento de árvores MAP-03.2.3A, sem alterar mapa, lotes, entradas, colisões ou jogo oficial. Comparações independentes com os telhados anteriores.
 - CI anterior: Chromium aprovado, Node falhou por opção inexistente de ponte (initial). Corrigido apenas o parâmetro para improvised, mantendo as quatro combinações e as demais asserções. Reexecução cumulativa necessária.
 - Testes novos: limites, determinismo, ausência de transparência sob o beiral esquerdo, altura/largura da cumeeira, equivalência dos comparadores e quatro estações; Chromium em cinco resoluções. CI/Pages e avaliação estética pendentes.
+
+
+# MAP-03.3 — sessão 6: Casa Administrativa de Aldren
+
+Base 0a6ab99f1934ca120af2566a232a5d1fee33c804. Usuário aprovou visualmente MAP-03.2.3B e autorizou avanço. Node anterior e teste territorial corrigido aprovados; Chromium anterior ainda em curso na consulta inicial.
+
+- Fachada institucional simétrica de pedra clara com pilastras, frontão, janelas em arco, porta dupla de madeira, três degraus, escudo de carvalho azul e dourado, estandartes verticais, três lanternas arquitetônicas, floreiras baixas. Coberturas azuis de inclinação moderada com paredes contínuas sob os beirais. Brasão provisório.
+- Implantação existente 13×10 células (104×80 px), entrada (99,59), raster 208×192, quatro estações, cache de quatro sprites. Sem interior, acesso funcional ou mudanças no jogo oficial.
+- Reutiliza os desenhos aprovados de Cora e Nilo exatamente; estende a proteção contra copas em primeiro plano a Aldren, com prioridade às duas construções anteriores, podendo recalcular destinos da vegetação. Compara com volume provisório no painel e botão Visitar casa administrativa.
+- Testes de limite, continuidade das paredes, degraus, determinismo, estações, rotas, espécies e regressão Chromium incluídos. A validação visual e CI/Pages atuais permanecem pendentes. Próximo: biblioteca de Elian após aprovação.
