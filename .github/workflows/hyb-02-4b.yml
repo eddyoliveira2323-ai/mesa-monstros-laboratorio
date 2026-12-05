@@ -1,0 +1,33 @@
+name: HYB-02.4B — geometria procedural
+on:
+  push:
+    branches: [lab/hyb-02-4b-procedural-village]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/hyb-02-4b.mjs
+      - run: node --check mapa/hyb-02-4b/lab.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/hyb-02-4b-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hyb-02-4b-evidencias
+          path: artifacts/hyb-02-4b
