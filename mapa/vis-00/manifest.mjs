@@ -633,13 +633,13 @@ export const manifest = Object.freeze({
       "id": "VIS-02",
       "title": "Caminhos e terreno",
       "goal": "Terra batida e bordas naturais; mesma rede e máscara territorial",
-      "status": "implementada; avaliação visual pendente"
+      "status": "aprovada visualmente"
     },
     {
       "id": "VIS-03",
       "title": "Mobiliário e vegetação",
       "goal": "Poço, bancos, mural, iluminação pontual; não ocultar fachadas",
-      "status": "planejada"
+      "status": "implementada; avaliação visual pendente"
     },
     {
       "id": "VIS-04",
