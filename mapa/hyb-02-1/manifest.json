@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "toren",
+  "stage": "HYB-02.1",
+  "status": "draft-alpha-preparation",
+  "source": "hyb-source-crop.png",
+  "sourceSha256": "eb7f8cd5a1dc8935ae56d64b672fd85a0e7ead2ccf5733c6aa498f686d2e9477",
+  "sourceSize": [
+    760,
+    470
+  ],
+  "crop": [
+    46,
+    33,
+    732,
+    444
+  ],
+  "master": [
+    686,
+    411
+  ],
+  "preview": "smithy-preview.png",
+  "previewSize": [
+    176,
+    105
+  ],
+  "previewSha256": "f849cd4c13bfae706b48650d4b439a17cee2f74b2f0312fe8ddebdd7fed3863c",
+  "bytes": 5656,
+  "colors": 64,
+  "logicalWidth": 88,
+  "logicalHeight": 52.5,
+  "lot": {
+    "x": 104,
+    "y": 85,
+    "w": 11,
+    "h": 10,
+    "ex": 109,
+    "ey": 96
+  },
+  "pending": [
+    "chimney correction",
+    "remove baked ground and vegetation",
+    "separate baked fire",
+    "match doorway and footprint",
+    "layer separation",
+    "in-map approval"
+  ]
+}

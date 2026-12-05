@@ -1,0 +1,18 @@
+name: HYB-02.1 — PNG de inspeção
+on:
+  push:
+    paths:
+      - 'mapa/hyb-02-1/**'
+      - 'mapa/hyb-02-1.html'
+      - 'tests/hyb-02-1.mjs'
+      - '.github/workflows/hyb-02-1.yml'
+  workflow_dispatch:
+jobs:
+  asset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/hyb-02-1.mjs
