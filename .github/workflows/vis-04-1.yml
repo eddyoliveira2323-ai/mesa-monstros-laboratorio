@@ -1,0 +1,75 @@
+name: VIS-04.1 — refinamento da casa comunitária
+on:
+  push:
+    branches: [main]
+    paths: ['mapa/vis-04-1/**', 'mapa/vis-04-1.html', 'tests/vis-04-1*.mjs', '.github/workflows/vis-04-1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node --experimental-vm-modules tests/vis-04-1-startup.mjs
+      - run: node tests/map-01-9f.mjs
+      - run: node tests/map-02-1.mjs
+      - run: node tests/map-02-2.mjs
+      - run: node tests/map-02-3.mjs
+      - run: node tests/map-02-4.mjs
+      - run: node tests/map-02-5.mjs
+      - run: node tests/map-02-6.mjs
+      - run: node tests/map-02-7.mjs
+      - run: node tests/map-02-8.mjs
+      - run: node tests/map-02-8-1.mjs
+      - run: node tests/map-02-8-2.mjs
+      - run: node tests/map-02-8-3.mjs
+      - run: node tests/map-02-9.mjs
+      - run: node tests/map-02-9-1.mjs
+      - run: node tests/map-02-9-2.mjs
+      - run: node tests/map-02-10.mjs
+      - run: node tests/map-02-10-1.mjs
+      - run: node tests/map-02-10-2.mjs
+      - run: node tests/map-02-10-3.mjs
+      - run: node tests/map-03-1.mjs
+      - run: node tests/map-03-1a.mjs
+      - run: node tests/map-03-1b.mjs
+      - run: node tests/map-03-1c.mjs
+      - run: node tests/map-03-1d.mjs
+      - run: node tests/map-03-1d-1.mjs
+      - run: node tests/map-03-1d-2.mjs
+      - run: node tests/map-03-2.mjs
+      - run: node tests/map-03-2-1.mjs
+      - run: node tests/map-03-2-2.mjs
+      - run: node tests/map-03-2-3a.mjs
+      - run: node tests/map-03-2-3b.mjs
+      - run: node tests/map-03-3-vegetation.mjs
+      - run: node tests/map-03-3.mjs
+      - run: node tests/vis-00.mjs
+      - run: node tests/vis-01.mjs
+      - run: node tests/vis-01-1.mjs
+      - run: node tests/vis-02.mjs
+      - run: node tests/vis-03.mjs
+      - run: node tests/vis-03-1.mjs
+      - run: node tests/vis-04.mjs
+      - run: node tests/vis-04-1.mjs
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/vis-04-1-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vis-04-1-evidencias
+          path: artifacts/vis-04-1
+          if-no-files-found: ignore

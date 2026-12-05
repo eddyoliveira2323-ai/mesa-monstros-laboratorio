@@ -608,3 +608,8 @@ Base 447d70c9de3ef67c3001204d02b15d1265308871. Usuário aprovou VIS-03.1 e autor
 - Mantém praça VIS-03.1, mobiliário, árvores, terrenos, caminhos e demais construções. Sem interior ou mecânicas novas; jogo oficial intocado.
 - Validação: limites, parede contínua, porta no eixo, redução de altura, determinismo, estações, comparação idêntica ao desenho próspero, regressões cumulativas e Chromium em cinco resoluções. CI e avaliação visual pendentes.
 - Próxima: VIS-05, taverna rural.
+
+
+# VIS-04.1 — Refinamento da Casa Comunitária de Aldren
+
+Base afa52b1e4bced607b2982b3633b97b8daa37f178; VIS-04 Node e Chromium aprovados (47464923676), mas usuário solicitou melhoria estética após captura. Nova fachada: alpendre central de madeira com frontão baixo, dois postes apoiados na base de pedra, entrada recuada, placa discreta no frontão, janelas maiores com postigos e lintéis, vigas conectadas, fundação de pedras irregulares, chaminé curta e cobertura azul com planos e beirais definidos. Sem estandartes, pilastras monumentais ou escadarias. Lote 13×10 e eixo da porta inalterados; nenhuma alteração territorial, nos outros edifícios ou na praça. Comparações VIS-04 anterior, MAP-03.3 próspera e volume; estações preservadas. Testes cumulativos e específicos de continuidade e comparadores; avaliação visual pendente.
