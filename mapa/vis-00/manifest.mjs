@@ -651,13 +651,13 @@ export const manifest = Object.freeze({
       "id": "VIS-05",
       "title": "Taverna",
       "goal": "Manter função, volume e entrada; reduzir adornos e sofisticação do toldo",
-      "status": "implementada; avaliação visual pendente"
+      "status": "aprovada visualmente"
     },
     {
       "id": "VIS-06",
       "title": "Mercado",
       "goal": "Venda local com poucos produtos, banca pequena e telhado verde",
-      "status": "planejada"
+      "status": "implementada; avaliação visual pendente"
     },
     {
       "id": "VIS-07",
