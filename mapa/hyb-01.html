@@ -10,7 +10,7 @@ const status=document.createElement('div');
 status.id='startupStatus';status.setAttribute('role','status');status.style.cssText='position:absolute;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;padding:14px 20px;background:#25352b;color:#f6e5b9;border:1px solid #b99c65;border-radius:8px;text-align:center';
 status.textContent='Carregando cenário…';canvas.parentElement.append(status);
 try {
- await import('./hyb-01/lab.mjs?v=1');
+ await import('./hyb-01/lab.mjs?v=2');
  if(canvas.dataset.historicOak!=='true'||Number(canvas.dataset.drawn)<1)throw new Error('Primeiro quadro não renderizado.');
  canvas.dataset.startup='ready';status.remove();
 } catch(error) {

@@ -20,7 +20,7 @@ function inside(x,y,pts){let hit=false;for(let i=0,j=pts.length-1;i<pts.length;j
 function poly(c,col,pts){const lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));for(let y=lo;y<hi;y+=.5){let xs=[];for(let i=0;i<pts.length;i++){const [a,b]=pts[i],[d,e]=pts[(i+1)%pts.length];if((b<=y+.25&&e>y+.25)||(e<=y+.25&&b>y+.25))xs.push(a+(d-a)*(y+.25-b)/(e-b));}xs.sort((a,b)=>a-b);for(let i=0;i+1<xs.length;i+=2){const l=Math.ceil(xs[i]*2)/2,rr=Math.ceil(xs[i+1]*2)/2;r(c,col,l,y,rr-l,.5);}}}
 
 const HOT=['#302b28','#63352a','#a94a29','#d77735','#f5af52','#ffe19b'];
-export function phaseAt(ms){return Math.floor(Math.max(0,ms||0)/150)%4;}
+export function smithyPhaseAt(ms){return Math.floor(Math.max(0,ms||0)/150)%4;}
 export function paintFire(c,phase=0){
  r(c,HOT[1],69,60,10,4);r(c,HOT[2],69,62,10,2);
  for(const [i,[x,y0,h0]] of [[70,58,5],[72,55,8],[75,57,6],[77,59,4]].entries()){const shift=[[0,0,0,0],[1,-1,0,1],[-1,1,-1,0],[0,-1,1,-1]][phase%4][i],h=h0+shift,y=y0-shift;poly(c,HOT[3],[[x,y+h],[x+.5,y+1],[x+1.5,y],[x+2.5,y+h]]);r(c,HOT[4],x+1,y+2,1,Math.max(1,h-3));}
@@ -54,7 +54,7 @@ export function drawSmithy(c,lot,season='spring',mode='detail',ms=0,effects=true
  if(mode==='png'){part(c,0,season,x,y);}
  else{
   part(c,1,season,x,y);
-  c.save();c.translate(x,y);paintFire(c,effects?phaseAt(ms):0);c.restore();
+  c.save();c.translate(x,y);paintFire(c,effects?smithyPhaseAt(ms):0);c.restore();
   part(c,2,season,x,y);
   if(effects){c.save();c.translate(x,y);smoke(c,ms);c.restore();}
  }
