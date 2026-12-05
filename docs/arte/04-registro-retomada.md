@@ -660,3 +660,13 @@ Base f0ceb4e804019cb3e371ce4fd8e8bb71c6cde1d6. VIS-08 aprovada visualmente pelo 
 - Lote 11×10 (104,85), entrada (109,96), eixo x44; sprite 176×192 a 2×, quatro estações e cache sazonal. Comparador de volume e botão de visita. Mantém cinco construções anteriores e praça, árvores, caminhos e colisões; sem alteração no jogo oficial.
 - Testes: limites, cobertura de paredes, entrada, visibilidade das brasas e bigorna, determinismo, estações, regressão cumulativa e Chromium em cinco resoluções. CI, publicação e aprovação estética pendentes.
 - Próxima: VIS-10 — Posto da Guarda de Helena.
+
+
+# VIS-09.1 — Refinamento da ferraria de Toren
+
+Base 3daae6955ed29fecb6815a5cd7d54318d014f232; VIS-09 passou Node e Chromium (47508887766), mas o usuário rejeitou a aparência da fachada e pediu mais detalhes.
+
+- Reformulação do sprite: alvenaria com pedras de larguras e tons variados, quinas, janela recuada com grade de ferro, porta reforçada com dobradiças, telhado com ardósias irregulares e plano lateral sombreado, chaminé alinhada ao forno e com face lateral. Galpão de trabalho mais largo, piso de pedra em perspectiva, pilares e vigas de sustentação. Fornalha com arco, coifa, brasas e luz quente; bigorna maior com martelo e cepo, barril de resfriamento, foles e ferramentas em suporte.
+- Prévia rasterizada isolada do sprite real, primavera, conferida visualmente. Simulação das quatro estações: 36.223 operações, 74 subpixels de fogo e 228 de metal na área de trabalho por estação, cobertura das paredes e limites preservados. Sem animações, interior ou interações novas.
+- Lote 11×10, eixo da entrada, colisões e demais construções inalterados. Comparação com VIS-09 anterior e volume. Nova página independente. Validação Chromium e publicação pendentes; não alterado o jogo oficial.
+- Próxima etapa somente após aprovação estética: VIS-10.
