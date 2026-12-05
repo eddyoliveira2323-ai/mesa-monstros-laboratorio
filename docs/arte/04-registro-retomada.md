@@ -592,3 +592,8 @@ Base 7c8fb10d56c92af284d852ab485df12a0a042171. VIS-02 autorizada para avanço; N
 - Seletor VIS-03 independente; modo próspero intocado. Mantém VIS-02 e VIS-01.1 por importação. Prédios e jogo oficial inalterados.
 - Testes de limites/determinismo em quatro estações, máscara e rotas, 13 entradas e 91 células de evento, cinco resoluções Chromium. A avaliação visual e CI atual ainda pendentes.
 - Próxima: VIS-04, casa comunitária de Aldren.
+
+
+# VIS-03.1 — Reposicionamento do mobiliário
+Base 452351a8cec52323e7edd7bd9df50e08232845c9; VIS-03 Node e Chromium aprovados (47463519104).
+Após captura do usuário, bancos (83,80) e (90,80) colocados à frente do canteiro; poço (79,85), mural (95,85) alinhados ao sul, em lados opostos. O ponto aproximado do personagem (82,86) está dentro da reserva de eventos; o poço foi deslocado ligeiramente a oeste para manter as 91 células livres. Mantém duas luminárias, os seis sprites originais, o carvalho, canteiro, terreno, paisagismo e lotes. Reposiciona também colisões, bases de profundidade e marcas da planta; modo próspero e página VIS-03 preservados. Testes cumulativos incluem coordenadas, colisões removidas e adicionadas, acessibilidade, 13 entradas, quatro configurações territoriais e cinco resoluções. Aprovação visual e CI novas pendentes.
