@@ -527,3 +527,14 @@ Base 43e7a01a59b86ee902f8f7093b812cfda7da0d05; CI anterior Node e Chromium aprov
 
 ## Pendências
 A confirmar na CI: posições efetivas nas quatro configurações, rotas e preservação de espécies. Avaliação visual necessária. Não foram alteradas ainda as proporções dos edifícios: etapa seguinte inclui telhado/frontão, placa, chaminé, alpendre e toldo.
+
+
+# MAP-03.2.3B — proporções e volume lateral
+
+Base 1d78f81e150a2de666848dca83ac908becad6666. Usuário apontou telhado muito pontudo no mercado e aparência de parte ausente na ala esquerda da taverna. Correções localizadas em ambos, sem avançar a próxima construção.
+
+- Mercado: cumeeira principal 9 px mais baixa, extensão horizontal 11→40 px, frontão 5 px mais baixo e mais largo, anexo lateral com cumeeira baixa e sombra reduzida. Mesma linha de beiral, porta, toldo e mercadorias.
+- Taverna: parede de sustentação da ala esquerda preenchida sob o telhado vermelho (x13–46), janela superior, moldura e travessas conectadas. Cobertura do alpendre marrom em forma de telhado de uma água com retorno discreto, não um pico triangular. Restante preservado.
+- Reutiliza reposicionamento de árvores MAP-03.2.3A, sem alterar mapa, lotes, entradas, colisões ou jogo oficial. Comparações independentes com os telhados anteriores.
+- CI anterior: Chromium aprovado, Node falhou por opção inexistente de ponte (initial). Corrigido apenas o parâmetro para improvised, mantendo as quatro combinações e as demais asserções. Reexecução cumulativa necessária.
+- Testes novos: limites, determinismo, ausência de transparência sob o beiral esquerdo, altura/largura da cumeeira, equivalência dos comparadores e quatro estações; Chromium em cinco resoluções. CI/Pages e avaliação estética pendentes.

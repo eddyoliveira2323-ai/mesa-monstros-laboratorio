@@ -9,7 +9,7 @@ import {groundRegions} from '../mapa/map-01-5-1/inspection.mjs';
 import {treeNavigation} from '../mapa/map-01-9e/trees-drawn.mjs';
 import {plazaNavigation} from '../mapa/map-02-10-1/decor.mjs';
 import {landscapeNavigation} from '../mapa/map-03-1d-1/landscape.mjs';
-for(const east of [false,true])for(const forest of ['initial','restored']){
+for(const east of [false,true])for(const forest of ['improvised','restored']){
  const raw=prepareTown(buildRegions({east,forest})),old=baseline(raw),now=plantRegions(raw),m=now.village,b=old.village,moves=relocationReport(m);
  assert.ok(moves.length>=2,'expected foreground trees for both buildings');
  assert.deepEqual(moves,relocationReport(plantRegions(raw).village));
