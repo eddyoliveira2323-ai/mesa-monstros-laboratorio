@@ -627,7 +627,7 @@ export const manifest = Object.freeze({
       "id": "VIS-01",
       "title": "Praça central",
       "goal": "Carvalho preservado, terreno baixo e simples; sem mosaico, jardim monumental ou escadaria ornamental",
-      "status": "próxima"
+      "status": "implementada; avaliação visual pendente"
     },
     {
       "id": "VIS-02",
