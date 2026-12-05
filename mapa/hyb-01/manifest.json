@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "toren",
+  "source": "VIS-09.1",
+  "sourceCommit": "7bb81bef4f3d6ef67e820d58b90406f74f5414af",
+  "atlas": "smithy-atlas.png",
+  "atlasWidth": 528,
+  "atlasHeight": 384,
+  "bytes": 12884,
+  "raster": 2,
+  "logical": {
+    "w": 88,
+    "h": 96,
+    "top": -16,
+    "base": 80,
+    "door": 44
+  },
+  "lot": {
+    "x": 104,
+    "y": 85,
+    "w": 11,
+    "h": 10,
+    "ex": 109,
+    "ey": 96
+  },
+  "seasons": {
+    "spring": 0,
+    "summer": 0,
+    "autumn": 0,
+    "winter": 1
+  },
+  "columns": {
+    "flat": 0,
+    "base": 1,
+    "front": 2
+  },
+  "stats": [
+    {
+      "s": "spring",
+      "transparent": 9303,
+      "flame": 223,
+      "front": 1713,
+      "exact": true
+    },
+    {
+      "s": "winter",
+      "transparent": 9271,
+      "flame": 223,
+      "front": 1723,
+      "exact": true
+    }
+  ]
+}
