@@ -613,3 +613,13 @@ Base 447d70c9de3ef67c3001204d02b15d1265308871. Usuário aprovou VIS-03.1 e autor
 # VIS-04.1 — Refinamento da Casa Comunitária de Aldren
 
 Base afa52b1e4bced607b2982b3633b97b8daa37f178; VIS-04 Node e Chromium aprovados (47464923676), mas usuário solicitou melhoria estética após captura. Nova fachada: alpendre central de madeira com frontão baixo, dois postes apoiados na base de pedra, entrada recuada, placa discreta no frontão, janelas maiores com postigos e lintéis, vigas conectadas, fundação de pedras irregulares, chaminé curta e cobertura azul com planos e beirais definidos. Sem estandartes, pilastras monumentais ou escadarias. Lote 13×10 e eixo da porta inalterados; nenhuma alteração territorial, nos outros edifícios ou na praça. Comparações VIS-04 anterior, MAP-03.3 próspera e volume; estações preservadas. Testes cumulativos e específicos de continuidade e comparadores; avaliação visual pendente.
+
+
+# VIS-05 — Taverna e hospedaria rural
+
+Base 6a215ae43c69efbe4ef088c44a838dc393a8ac09; VIS-04.1 aprovada visualmente pelo usuário e nos testes Node e Chromium (47470958519).
+
+- Taverna mantém dois pavimentos, telhas de barro vermelho terroso, pequeno frontão central, ala de serviço de madeira à esquerda e janelas de hospedagem iluminadas. Redução de ornamentos, cobertura principal contínua com uma cumeeira, chaminé curta, toldo menor de tecido desbotado, placa simples de caneca, banco, um barril, caixa e floreira. Base de pedra irregular e madeiramento unido. Entrada preservada em x=76 lógico.
+- Lote 16×10, sprite 256×176, quatro estações, cache por estação. Sem alterações na geometria, caminhos, colisões, praça, demais construções ou jogo oficial. Comparador próspero e cinco desenhos legados preservados por importação.
+- Verificações de limites, continuidade das paredes da ala e corpo principal, altura, entrada, determinismo, estações e equivalência dos comparadores. Regressões cumulativas e Chromium em cinco resoluções. CI e avaliação visual pendentes.
+- Próxima: VIS-06 — mercado de Nilo.
