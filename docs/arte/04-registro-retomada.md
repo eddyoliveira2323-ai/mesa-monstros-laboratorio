@@ -597,3 +597,14 @@ Base 7c8fb10d56c92af284d852ab485df12a0a042171. VIS-02 autorizada para avanço; N
 # VIS-03.1 — Reposicionamento do mobiliário
 Base 452351a8cec52323e7edd7bd9df50e08232845c9; VIS-03 Node e Chromium aprovados (47463519104).
 Após captura do usuário, bancos (83,80) e (90,80) colocados à frente do canteiro; poço (79,85), mural (95,85) alinhados ao sul, em lados opostos. O ponto aproximado do personagem (82,86) está dentro da reserva de eventos; o poço foi deslocado ligeiramente a oeste para manter as 91 células livres. Mantém duas luminárias, os seis sprites originais, o carvalho, canteiro, terreno, paisagismo e lotes. Reposiciona também colisões, bases de profundidade e marcas da planta; modo próspero e página VIS-03 preservados. Testes cumulativos incluem coordenadas, colisões removidas e adicionadas, acessibilidade, 13 entradas, quatro configurações territoriais e cinco resoluções. Aprovação visual e CI novas pendentes.
+
+
+# VIS-04 — Casa comunitária de Aldren
+
+Base 447d70c9de3ef67c3001204d02b15d1265308871. Usuário aprovou VIS-03.1 e autorizou avanço; Node aprovado, Chromium em curso na consulta inicial. Direção artística VIS-00: casa administrativa modesta, sem monumentalidade.
+
+- Edifício de um pavimento, cobertura azul acinzentada de cumeeira larga e inclinação moderada, pequena chaminé de pedra, reboco quente com madeira estrutural, fundação de pedra comum, janelas com postigos, porta dupla visualmente substituída por porta simples de madeira no eixo original, um lampião, pequeno símbolo de carvalho pintado e banco simples. Retirados frontão monumental, pilastras, bandeiras, brasão dourado e escadaria larga. Desenho inteiramente novo, sem alterar lote 13×10 ou entrada (99,59).
+- Sprite de 208×160 px (2×), quatro estações, cache por estação. Altura total reduzida; mantém parede contínua e base no limite do lote. Seletores rural, próspero (importação original) e volume.
+- Mantém praça VIS-03.1, mobiliário, árvores, terrenos, caminhos e demais construções. Sem interior ou mecânicas novas; jogo oficial intocado.
+- Validação: limites, parede contínua, porta no eixo, redução de altura, determinismo, estações, comparação idêntica ao desenho próspero, regressões cumulativas e Chromium em cinco resoluções. CI e avaliação visual pendentes.
+- Próxima: VIS-05, taverna rural.

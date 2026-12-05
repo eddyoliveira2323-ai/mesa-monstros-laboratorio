@@ -639,13 +639,13 @@ export const manifest = Object.freeze({
       "id": "VIS-03",
       "title": "Mobiliário e vegetação",
       "goal": "Poço, bancos, mural, iluminação pontual; não ocultar fachadas",
-      "status": "implementada; avaliação visual pendente"
+      "status": "aprovada visualmente (VIS-03.1)"
     },
     {
       "id": "VIS-04",
       "title": "Casa Administrativa",
       "goal": "Casa comunitária de madeira, reboco e pedra básica; brasão discreto",
-      "status": "planejada"
+      "status": "implementada; avaliação visual pendente"
     },
     {
       "id": "VIS-05",
