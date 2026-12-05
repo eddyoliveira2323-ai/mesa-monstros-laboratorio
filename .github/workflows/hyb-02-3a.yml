@@ -1,0 +1,37 @@
+name: HYB-02.3A — escala e integração
+on:
+  push:
+    branches: [main]
+    paths: ['mapa/hyb-02-3a/**','mapa/hyb-02-3a.html','tests/hyb-02-3a*.mjs','.github/workflows/hyb-02-3a.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node --experimental-vm-modules tests/hyb-02-3a-startup.mjs
+      - run: node tests/hyb-02-1.mjs
+      - run: node tests/hyb-01.mjs
+      - run: node tests/hyb-02-3.mjs
+      - run: node tests/hyb-02-3a.mjs
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/hyb-02-3a-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hyb-02-3a-evidencias
+          path: artifacts/hyb-02-3a
