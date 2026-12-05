@@ -1,0 +1,6 @@
+# HYB-02.3B — Ampliação e correção localizada da chaminé
+
+Base 9620ab10331cc8849ded427497c877a5c5016498; Node HYB-02.3A aprovado, Chromium em execução na consulta. Usuário rejeitou escala 120% e chaminé sobre transição dos telhados.
+- Novas escalas 130, 140 e 145% (padrão 145%), em relação à HYB-02.3 original. Proporção preservada. Limite visual x934 mantém 2 px de margem ao lote vizinho x936. A 145% a largura é 110,09, altura 65,68, x823,91 aprox.; a porta visual desvia até 5,8 unidades à esquerda. A entrada lógica e o bloqueio anteriores são mantidos; escala ainda não homologada.
+- Correção raster determinística aplicada durante carga do PNG publicado ou PNG local original. Máscara da chaminé antiga x95–116/y0–35,5, translada alvenaria +31/+9 em coordenadas de referência 176×105, eixo novo x136 alinhado à fornalha; reconstitui telhas atrás da chaminé usando amostras da cobertura original. Nenhum redesenho das fachadas ou demais objetos, fonte preservada, composição em camadas feita após correção. Prévia isolada da versão 352×211 verificada visualmente; não é edição generativa nem validação in-map. Sem nova fumaça ou colisões; brilho de brasas preservado.
+- Verificações de proporção, margem ao vizinho, desvio da porta, reconstrução determinística, imutabilidade da fachada e regressões. CI e publicação pendentes. Nenhuma alteração no jogo oficial.
