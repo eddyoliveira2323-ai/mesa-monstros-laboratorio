@@ -48,8 +48,12 @@ export function paintSilhouette(c,mode='a',season='spring'){
  r(c,p.hole,72,ae+10,8,10);r(c,p.fire,73,ae+16,6,3);
  if(season==='winter'){r(c,'#d9e0d4',13,ry,32,1);r(c,'#d9e0d4',69,ct,14,1);r(c,'#d9e0d4',m+1,ae-3,24,1);}
 }
+const cache=new Map(); // in-memory procedural canvas, no raster file or network image
 export function drawSmithy(c,lot,season='spring',mode='a'){
  if(!OPTIONS[mode])return oldSmithy(c,lot,season,mode);
  const x=lot.x*TILE,y=lot.y*TILE;
- c.save();c.translate(x,y);paintSilhouette(c,mode,season);c.restore();return true;
+ if(typeof document==='undefined'||!c.drawImage){c.save();c.translate(x,y);paintSilhouette(c,mode,season);c.restore();return true;}
+ const key=mode+':'+season;let img=cache.get(key);
+ if(!img){img=document.createElement('canvas');img.width=176;img.height=196;const g=img.getContext('2d');g.scale(2,2);g.translate(0,18);paintSilhouette(g,mode,season);cache.set(key,img);}
+ c.save();c.imageSmoothingEnabled=false;c.drawImage(img,x,y-18,88,98);c.restore();return true;
 }
