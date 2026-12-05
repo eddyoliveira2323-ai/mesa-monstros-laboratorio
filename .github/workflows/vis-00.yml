@@ -1,0 +1,17 @@
+name: VIS-00 — contrato artístico e geometria
+on:
+  push:
+    branches: [main]
+    paths: ['mapa/vis-00/**', 'mapa/vis-00.html', 'tests/vis-00.mjs', 'docs/arte/05-vis-00-vila-inicial.md', '.github/workflows/vis-00.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/vis-00.mjs

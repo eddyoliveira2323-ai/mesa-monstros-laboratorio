@@ -548,3 +548,8 @@ Base 0a6ab99f1934ca120af2566a232a5d1fee33c804. Usuário aprovou visualmente MAP-
 - Implantação existente 13×10 células (104×80 px), entrada (99,59), raster 208×192, quatro estações, cache de quatro sprites. Sem interior, acesso funcional ou mudanças no jogo oficial.
 - Reutiliza os desenhos aprovados de Cora e Nilo exatamente; estende a proteção contra copas em primeiro plano a Aldren, com prioridade às duas construções anteriores, podendo recalcular destinos da vegetação. Compara com volume provisório no painel e botão Visitar casa administrativa.
 - Testes de limite, continuidade das paredes, degraus, determinismo, estações, rotas, espécies e regressão Chromium incluídos. A validação visual e CI/Pages atuais permanecem pendentes. Próximo: biblioteca de Elian após aprovação.
+
+
+# VIS-00 — transição para a vila rural inicial
+
+Usuário aprovou a referência artística de 13 construções. MAP-03.3 preservada integralmente em a84a8c3199ee3a1107fb0abd54abb09f71865c8e; Node/Chromium aprovados. Inicia-se uma linha artística independente, sem evolução funcional nem alteração do jogo oficial. Guia e roteiro: [05-vis-00-vila-inicial.md](05-vis-00-vila-inicial.md). Planta de controle: `mapa/vis-00.html`; manifesto `mapa/vis-00/manifest.mjs`. PNG original entregue na conversa, identificado por SHA-256 no guia, ainda não hospedado no repositório. Próximo: VIS-01 — praça central simples.
