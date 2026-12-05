@@ -657,13 +657,13 @@ export const manifest = Object.freeze({
       "id": "VIS-06",
       "title": "Mercado",
       "goal": "Venda local com poucos produtos, banca pequena e telhado verde",
-      "status": "implementada; avaliação visual pendente"
+      "status": "aprovada provisoriamente pelo usuário"
     },
     {
       "id": "VIS-07",
       "title": "Biblioteca de Elian",
       "goal": "Casa adaptada, leitura e símbolo de livro",
-      "status": "planejada"
+      "status": "implementada; avaliação visual pendente"
     },
     {
       "id": "VIS-08",
