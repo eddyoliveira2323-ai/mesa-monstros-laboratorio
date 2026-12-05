@@ -565,3 +565,8 @@ Base c7e75964789d32949b9af6ed32492b4af8e38162. VIS-00 passou no teste geométric
 - Desativa elevação e antigas colisões do jardim elevado somente no modo rural, preservando a colisão do tronco e objetos existentes; modo próspero mantém regras anteriores. Mobiliário ainda preservado (menos arbustos próprios do antigo jardim), revisão VIS-03. Lotes, entradas, rede territorial, vegetação exterior e edificações intactos. Reserva de 91 células preservada.
 - Testes de determinismo, quatro estações, limites, ausência de mutação do chão, 13 rotas e reserva de eventos. Chromium em cinco resoluções, comparação rural/próspera e suíte cumulativa. CI/Pages e avaliação visual pendentes.
 - Próxima: VIS-02 — caminhos e terreno, após avaliação visual.
+
+
+# VIS-01.1 — Canteiro ampliado e centralizado
+
+Base 5deccd094863278b07b238aedba5446d3c0576c8. Ajuste solicitado após captura da praça: aumentar ligeiramente o círculo e centralizar no tronco. Raios lógicos de 34×20 para 42×26 px (diâmetros 84×52); centro horizontal preservado no eixo OAK.x, centro vertical deslocado 5 px para baixo, alinhado à base e raízes. 34 pedras de contorno e flores redistribuídas. As pedras permanecem decorativas e planas. Não altera carvalho, piso, lotes, rotas, mobiliário, eventos nem a versão próspera. VIS-01 anterior preservada. Node anterior aprovado; Chromium ainda em execução na consulta inicial. Testes cumulativos e específicos de raízes, limites, quatro estações e comparação de piso. Validação visual pendente.
