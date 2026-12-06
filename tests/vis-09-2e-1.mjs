@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {T,TILE} from '../mapa/map-01-5-1/model.mjs';
+import {buildRegions,tile,route,canStand,START} from '../mapa/map-01-5-1/regions.mjs';
+import {prepareTown,buildingsFor,squareContains,TRAINING,POINTS} from '../mapa/vis-09-2e-1/urban.mjs';
+import {prepareTown as oldTown,buildingsFor as oldLots} from '../mapa/vis-09-2d/urban.mjs';
+import {plantRegions} from '../mapa/vis-09-2e-1/vegetation.mjs';
+import {landscapePlan} from '../mapa/vis-09-2e-1/landscape.mjs';
+import {layersFor} from '../mapa/vis-09-2e-1/world-view.mjs';
+import {ruralNavigation} from '../mapa/vis-03-1/furniture.mjs';
+import {trainingNavigation} from '../mapa/hyb-02-4b/training.mjs';
+import {SPEC,MODULES,WORK,APRON,occupied,keepDecoration,smithyNavigation,smithyLayers,paintModule,paintApron} from '../mapa/vis-09-2e-1/smithy.mjs';
+const old=oldTown(buildRegions()),next=prepareTown(buildRegions()),m=next.village,lots=buildingsFor(m),l=lots.find(x=>x.id==='toren');
+assert.deepEqual([l.x,l.y,l.w,l.h,l.ex,l.ey],[90,97,17,10,98,108]);
+assert.deepEqual(lots.filter(x=>x.id!=='toren'),oldLots(old.village).filter(x=>x.id!=='toren'));
+for(const a of lots.filter(x=>x.id!=='toren'))assert.ok(a.x+a.w<=l.x||l.x+l.w<=a.x||a.y+a.h<=l.y||l.y+l.h<=a.y);
+for(let y=m.y;y<m.y+m.h;y++)for(let x=m.x;x<m.x+m.w;x++)if(m.owns(x,y)&&squareContains(x,y))assert.equal(tile(m,x,y),tile(old.village,x,y));
+for(let y=TRAINING.y;y<TRAINING.y+TRAINING.h;y++)for(let x=TRAINING.x;x<TRAINING.x+TRAINING.w;x++)assert.equal(tile(m,x,y),T.path);
+const planted=plantRegions(next,true),raw=ruralNavigation(planted,planted),vm=raw.village,cells=vm.cells.slice();
+for(const a of landscapePlan(planted.village).filter(keepDecoration))if(a.solid)cells[(a.cellY-vm.y)*vm.w+a.cellX-vm.x]=T.building;
+const nav=smithyNavigation(trainingNavigation({...raw,village:{...vm,cells}},true),planted,'h',true);
+for(let y=0;y<l.h;y++)for(let x=0;x<l.w;x++)assert.equal(tile(nav.village,l.x+x,l.y+y),occupied(x,y)?T.building:T.grass);
+for(const a of lots){assert.ok(canStand(nav.village,a.ex+.5,a.ey+.5),'blocked '+a.id);assert.ok(route(nav.village,START,{x:a.ex+.5,y:a.ey+.5}),'unreachable '+a.id);}
+assert.ok(canStand(nav.village,WORK.x+.5,WORK.y+.5));assert.ok(route(nav.village,START,{x:WORK.x+.5,y:WORK.y+.5}));
+assert.equal(tile(nav.village,102,105),T.building);
+assert.ok(route(nav.village,{x:93.5,y:97.5},{x:93.5,y:107.5}),'wood gap blocked');
+assert.ok(POINTS.some(p=>p.id==='smith-work'));
+const layers=smithyLayers(layersFor(planted.village)),a=layers.filter(a=>a.module);assert.equal(a.length,4);
+assert.equal(new Set(a.map(a=>a.id)).size,4);for(const q of a)assert.equal(q.base,q.y+q.h);
+const f=a.find(a=>a.module==='forge'),an=a.find(a=>a.module==='anvil');assert.ok(an.base>f.base);
+for(const mode of ['h','plan']){const d=[],c={fillStyle:'',fillRect(x,y,w,h){d.push([x,y,w,h]);}};for(const q of a)assert.equal(paintModule(c,q,mode),true);paintApron(c,mode);assert.ok(d.length>20);for(const [x,y,w,h] of d)assert.ok(w>0&&h>0&&x>=90*TILE&&x+w<=107*TILE+.001&&y>=97*TILE-16&&y+h<=107*TILE+.001,JSON.stringify([x,y,w,h]));}
+console.log('VIS-09.2E.1: separated volumes, 7-cell forge, exterior anvil, worker route, plaza and training preserved.');
