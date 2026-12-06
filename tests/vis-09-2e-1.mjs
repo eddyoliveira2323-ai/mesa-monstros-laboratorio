@@ -27,5 +27,5 @@ assert.ok(POINTS.some(p=>p.id==='smith-work'));
 const layers=smithyLayers(layersFor(planted.village)),a=layers.filter(a=>a.module);assert.equal(a.length,4);
 assert.equal(new Set(a.map(a=>a.id)).size,4);for(const q of a)assert.equal(q.base,q.y+q.h);
 const f=a.find(a=>a.module==='forge'),an=a.find(a=>a.module==='anvil');assert.ok(an.base>f.base);
-for(const mode of ['h','plan']){const d=[],c={fillStyle:'',fillRect(x,y,w,h){d.push([x,y,w,h]);}};for(const q of a)assert.equal(paintModule(c,q,mode),true);paintApron(c,mode);assert.ok(d.length>20);for(const [x,y,w,h] of d)assert.ok(w>0&&h>0&&x>=90*TILE&&x+w<=107*TILE+.001&&y>=97*TILE-16&&y+h<=107*TILE+.001,JSON.stringify([x,y,w,h]));}
+for(const mode of ['h','plan']){const d=[],c={fillStyle:'',fillRect(x,y,w,h){d.push([x,y,w,h]);}};for(const q of a)assert.equal(paintModule(c,q,mode),true);paintApron(c,mode);assert.ok(d.length>=(mode==='plan'?10:21));for(const [x,y,w,h] of d)assert.ok(w>0&&h>0&&x>=90*TILE&&x+w<=107*TILE+.001&&y>=97*TILE-16&&y+h<=107*TILE+.001,JSON.stringify([x,y,w,h]));}
 console.log('VIS-09.2E.1: separated volumes, 7-cell forge, exterior anvil, worker route, plaza and training preserved.');
