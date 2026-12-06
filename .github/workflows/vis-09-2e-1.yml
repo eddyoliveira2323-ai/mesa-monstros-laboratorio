@@ -1,0 +1,38 @@
+name: VIS-09.2E.1 — estrutura funcional
+on:
+  push:
+    branches: [lab/vis-09-2e-1-functional-massing]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node tests/hyb-02-4b.mjs
+      - run: node tests/vis-09-2b.mjs
+      - run: node tests/vis-09-2c.mjs
+      - run: node tests/vis-09-2d.mjs
+      - run: node tests/vis-09-2d-1.mjs
+      - run: node tests/vis-09-2e-1.mjs
+      - run: node --check mapa/vis-09-2e-1/lab.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/vis-09-2e-1-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vis-09-2e-1-evidencias
+          path: artifacts/vis-09-2e-1
