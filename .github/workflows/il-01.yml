@@ -1,7 +1,7 @@
-name: IL-01 — iluminação ambiente
+name: IL-01A — correção da iluminação ambiente
 on:
   push:
-    branches: [lab/il-01-ambient-light]
+    branches: [lab/il-01a-ambient-fix]
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,5 +44,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: il-01-evidencias
+          name: il-01a-evidencias
           path: artifacts/il-01
