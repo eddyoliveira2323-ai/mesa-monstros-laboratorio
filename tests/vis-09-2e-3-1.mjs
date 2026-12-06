@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import * as base from '../mapa/vis-09-2e-2/smithy.mjs';
 import * as next from '../mapa/vis-09-2e-3-1/smithy.mjs';
-import * as old from '../mapa/vis-09-2e-3/smithy.mjs';
+import * as originalFacade from '../mapa/vis-09-2e-3/smithy.mjs';
 import {FACADE,JOINTS,paintFacade} from '../mapa/vis-09-2e-3-1/facade-layer.mjs';
 import {ROOF_SPECS,gableBounds} from '../mapa/vis-09-2e-2/roof-layer.mjs';
 const record=fn=>{const d=[];fn({fillStyle:'',fillRect(x,y,w,h){d.push([x,y,w,h,this.fillStyle]);}});return d;};
@@ -14,7 +14,7 @@ for(const season of ['spring','summer','autumn','winter'])for(const m of base.MO
  const a={module:m.id,x:0,y:0,w:m.w*8,h:m.h*8};
  const old=record(c=>base.paintModule(c,a,'i',season)),nu=record(c=>next.paintModule(c,a,'k',season));
  if(m.id==='shop')assert.deepEqual(nu,[...old,...facade]);else assert.deepEqual(nu,old);
- for(const mode of ['j','i','h','plan'])assert.deepEqual(record(c=>next.paintModule(c,a,mode,season)),record(c=>old.paintModule(c,a,mode,season)));
+ for(const mode of ['j','i','h','plan'])assert.deepEqual(record(c=>next.paintModule(c,a,mode,season)),record(c=>originalFacade.paintModule(c,a,mode,season)));
 }
 console.log('VIS-09.2E.3.1: facade envelope, protected roof, door alignment, exact prior layers and four seasons.');
 
