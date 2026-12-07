@@ -1,0 +1,21 @@
+name: ARM-01B - telhado simples
+on:
+  push:
+    branches: [lab/arm-01b-simple-roof]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node --check mapa/arm-01b/warehouse.mjs
+      - run: node --check mapa/arm-01b/lab.mjs
+      - run: node tests/arm-01.mjs
+      - run: node tests/arm-01a.mjs
+      - run: node tests/arm-01b.mjs
+      - run: node tests/vis-10-4.mjs
