@@ -1,0 +1,20 @@
+name: ARM-01A - armazem
+on:
+  push:
+    branches: [lab/arm-01a-warehouse-refine]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node --check mapa/arm-01a/warehouse.mjs
+      - run: node --check mapa/arm-01a/lab.mjs
+      - run: node tests/arm-01.mjs
+      - run: node tests/arm-01a.mjs
+      - run: node tests/vis-10-4.mjs
