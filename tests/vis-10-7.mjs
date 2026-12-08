@@ -6,13 +6,19 @@ import {prepareTown,buildingsFor,pointsFor} from '../mapa/vis-09-2e-1/urban.mjs'
 import {buildRegions,canStand,route,tile} from '../mapa/map-01-5-1/regions.mjs';
 import {T} from '../mapa/map-01-5-1/model.mjs';
 const [page,prior,index,lab]=await Promise.all(['mapa/vis-10-7.html','mapa/vis-10-6.html','index.html','mapa/vis-10-6/lab.mjs'].map(p=>readFile(p,'utf8')));
-const ids=s=>Array.from(s.matchAll(/\bid="([^"]+)"/g),m=>m[1]);assert.deepEqual(ids(page),ids(prior));
-assert.ok(page.includes('./vis-10-6/lab.mjs?v=1'));assert.ok(index.includes('mapa/vis-10-7.html'));
+const ids=s=>Array.from(s.matchAll(/\bid="([^"]+)"/g),m=>m[1]);const shared=ids(page).filter(id=>!['warehouseDecor','warehouseVisit'].includes(id));
+assert.deepEqual(shared,ids(prior));
+for(const id of ['warehouseDecor','warehouseVisit'])assert.equal(ids(page).filter(x=>x===id).length,1);
+assert.ok(page.includes('./vis-10-6/lab.mjs?v=2'));assert.ok(index.includes('mapa/vis-10-7.html'));
 const guard=page.match(/<select id="guardArt">([\s\S]*?)<\/select>/)[1];
 assert.match(guard,/<option value="e" selected>/);assert.ok(!guard.includes('value="f"'));
 assert.match(page,/<option value="refined" selected>/);
 assert.ok(lab.includes("from '../vis-10-4/guard.mjs'"));assert.ok(lab.includes("from './training.mjs'"));assert.ok(!lab.includes('vis-10-5/equipment'));
 const m=trainingNavigation(prepareTown(buildRegions()),true).village;
+const warehouse=buildingsFor(m).find(a=>a.id==='warehouse');
+const stops=[warehouse,{ex:SPEC.ex,ey:SPEC.ey},{ex:107,ey:94}].map(({ex,ey})=>({x:ex+.5,y:ey+.5}));
+assert.ok(stops.every(p=>canStand(m,p.x,p.y)));
+for(let i=0;i<stops.length;i++)for(let j=0;j<stops.length;j++)if(i!==j)assert.ok(route(m,stops[i],stops[j]));
 const lot=buildingsFor(m).find(a=>a.id==='helena');for(const k of ['x','y','w','h','ex','ey'])assert.equal(lot[k],SPEC[k]);
 assert.equal(DESIGN.door,MASS.door);assert.equal(DESIGN.door.x+DESIGN.door.w/2,(SPEC.ex-SPEC.x+.5)*8);
 assert.equal(STATIONS.length,3);assert.deepEqual(STATIONS.map(a=>a.exercise),['dummy','archery','archery']);
@@ -20,5 +26,5 @@ const free=[];for(let y=YARD.y;y<YARD.y+YARD.h;y++)for(let x=YARD.x;x<YARD.x+YAR
 assert.equal(free.length,97);
 const entry={x:SPEC.ex+.5,y:SPEC.ey+.5};assert.ok(canStand(m,entry.x,entry.y));
 for(const p of free){assert.ok(canStand(m,p.x,p.y));assert.ok(route(m,entry,p),'unreachable yard '+JSON.stringify(p));}
-for(const id of ['helena','training'])assert.ok(pointsFor('village').some(p=>p.id===id));
+for(const id of ['warehouse','helena','training'])assert.ok(pointsFor('village').some(p=>p.id===id));
 console.log('VIS-10.7: exact approved renderer, clean defaults, 97 reachable free cells, aligned door and preserved destinations.');
