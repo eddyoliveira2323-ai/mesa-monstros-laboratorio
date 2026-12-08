@@ -124,8 +124,14 @@ function drawSpriteV3(c,dir,action,frame,opts=state){
  if(opts.toolPose?.full){c.part='legs';drawWorkLegs(c,opts.toolPose,opts);}
  if(side){
   const poses=[[{k:18,p:20,l:0},{k:12,p:10,l:0}],[{k:14,p:15,l:0},{k:17,p:17,l:2}],[{k:12,p:10,l:0},{k:18,p:20,l:0}],[{k:17,p:17,l:2},{k:14,p:15,l:0}]];
+  if(walk&&opts.worldStride){
+   poses[0]=[{k:19,p:23,l:0},{k:11,p:8,l:0}];
+   poses[1]=[{k:14,p:14,l:0},{k:18,p:19,l:3}];
+   poses[2]=[{k:11,p:8,l:0},{k:19,p:23,l:0}];
+   poses[3]=[{k:18,p:19,l:3},{k:14,p:14,l:0}];
+  }
   const [far,near]=walk?poses[f]:[{k:16,p:16,l:0},{k:14,p:14,l:0}];sideLeg(far.k,far.p,far.l,true);sideLeg(near.k,near.p,near.l,false);
- }else{const lifts=walk?[[0,1],[0,2],[1,0],[2,0]][f]:[0,0];frontLeg(10,26+bob,lifts[0],lifts[0]>0);frontLeg(17,26+bob,lifts[1],lifts[1]>0);}
+ }else{const lifts=walk?(opts.worldStride?[[0,2],[0,4],[2,0],[4,0]]:[[0,1],[0,2],[1,0],[2,0]])[f]:[0,0];frontLeg(10,26+bob,lifts[0],lifts[0]>0);frontLeg(17,26+bob,lifts[1],lifts[1]>0);}
  // Shoulders are attached before rendering the torso; arm rows overlap the shoulder.
  function frontArm(x,dy,far){if(opts.toolPose?.full)return;if(opts.toolPose&&(back?x<16:x>=16))return;const y=bodyY+2; r(I,x+1,y-1,5,2);r(I,x,y+1,6,6+dy);r(far?ds:cl,x+1,y,4,4);r(far?cl:hl,x+1,y+1,1,2);r(I,x+1,y+4,4,4+dy);r(ss,x+2,y+4,2,3+dy);r(sk,x+2,y+4,2,2);}
  function sideArm(far){if(opts.toolPose?.full)return;if(opts.toolPose&&!far)return;

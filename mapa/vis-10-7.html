@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17221f"><title>Mesa & Monstros — Aldeia do Carvalho · Laboratório integrado</title><link rel="stylesheet" href="./map-00/style.css"><link rel="stylesheet" href="./arte-rp0/galeria.css"></head><body>
 <div class="game-viewport"><header class="topbar"><div class="identity"><span class="identity-die">◆</span><div class="brand">MESA <span>&amp;</span> MONSTROS</div></div><div class="campaign-clock"><div class="calendar-plaque"><div class="calendar-label"><small>CALENDÁRIO · TESTE</small><span id="calendarDate">Ano 1 · Primavera · Dia 1</span></div><span id="calendarTime">☀ 08:00</span></div></div><div class="top-stats"><button id="fullscreen" type="button" aria-pressed="false">Tela cheia</button><button id="labToggle" aria-expanded="false" aria-controls="labPanel">⚙ Testes</button></div></header>
-<main class="map-shell"><section class="scene-panel"><div class="scene-heading"><h1 id="sceneTitle">Aldeia do Carvalho</h1><span id="location">Aldeia</span></div><div class="map-stage"><canvas id="map" aria-label="Exploração territorial da Aldeia do Carvalho" tabindex="0"></canvas><div class="map-tools"><button id="overview" aria-pressed="false">Mapa geral</button><button id="follow" aria-pressed="true">Explorar</button><button id="zoomQuick" type="button" aria-label="Alternar aproximação da câmera">Zoom 5×</button></div><div style="position:absolute;right:10px;bottom:10px;z-index:5;display:flex;gap:4px;align-items:center"><button id="chop" type="button" style="min-height:36px;padding:8px 12px">Golpear (E)</button><button id="harvest" type="button" style="min-height:36px;padding:8px 12px">Colher (F)</button></div><span class="north">▲ N</span></div></section>
+<main class="map-shell"><section class="scene-panel"><div class="scene-heading"><h1 id="sceneTitle">Aldeia do Carvalho</h1><span id="location">Aldeia</span></div><div class="map-stage"><canvas id="map" aria-label="Exploração territorial da Aldeia do Carvalho" tabindex="0"></canvas><div class="map-tools"><button id="overview" aria-pressed="false">Mapa geral</button><button id="follow" aria-pressed="true">Explorar</button><button id="zoomMinus" type="button" aria-label="Diminuir zoom">−</button><button id="zoomQuick" type="button" aria-label="Alternar aproximação da câmera">Zoom 5×</button><button id="zoomPlus" type="button" aria-label="Aumentar zoom">+</button></div><div style="position:absolute;right:10px;bottom:10px;z-index:5;display:flex;gap:4px;align-items:center"><button id="chop" type="button" style="min-height:36px;padding:8px 12px">Golpear (E)</button><button id="harvest" type="button" style="min-height:36px;padding:8px 12px">Colher (F)</button></div><span class="north">▲ N</span></div></section>
 <div class="map-bottom"><div class="dpad" aria-label="Movimentação"><button data-dir="up" aria-label="Cima">▲</button><button data-dir="left" aria-label="Esquerda">◀</button><button data-dir="down" aria-label="Baixo">▼</button><button data-dir="right" aria-label="Direita">▶</button></div><div class="route-info"><strong id="routeTitle">Exploração livre</strong><span id="routeStats" role="status">WASD, setas ou controles de direção.</span><span id="position"></span></div><button id="reset" type="button">Voltar à fazenda</button></div></main><footer class="game-footer"><a href="../">‹ Laboratório</a><span>Laboratório integrado · Arte RP-0</span></footer></div>
 <dialog id="labPanel" class="lab-panel" aria-labelledby="labTitle"><div class="drawer-heading"><h2 id="labTitle">Testes territoriais</h2><button id="labClose" aria-label="Fechar testes">✕</button></div><div class="drawer-body"><div class="drawer-section"><button type="button" id="artReviewOpen" aria-haspopup="dialog">Galeria da aldeia</button></div><details open><summary>Moradores no mapa</summary><div class="drawer-section">
 <label><input id="rp0Residents" type="checkbox"> Mostrar moradores (prévia visual)</label>
@@ -10,7 +10,7 @@
 <label><input id="westPreview" type="checkbox"> Usar o novo traçado (prévia)</label>
 <button id="westCrossingVisit" type="button">Começar no Cruzamento Oeste</button>
 <button id="westPondVisit" type="button">Ver a cachoeira da fazenda</button>
-<p>No cruzamento, siga para oeste até a casa do jogador, ou para sul até Marta. A fazenda do jogador liga ao bosque pelo norte e à avicultura de Bento pelo sul. A trilha de Marta leva à praia.</p>
+<p>No cruzamento, siga para oeste até a casa do jogador, ou para sul até Marta. A fazenda do jogador liga ao bosque pelo norte e à avicultura de Bento pelo sul. De Marta, a estrada segue a pé até a saída sul para a praia.</p>
 </div></details><details><summary>Fauna no mapa</summary><div class="drawer-section">
 <label><input id="rp0Fauna" type="checkbox"> Mostrar fauna (prévia visual)</label>
 <label>Animal<select id="rp0FaunaChoice"></select></label>
@@ -35,7 +35,7 @@ const status=document.createElement('div');
 status.id='startupStatus';status.setAttribute('role','status');status.style.cssText='position:absolute;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;padding:14px 20px;background:#25352b;color:#f6e5b9;border:1px solid #b99c65;border-radius:8px;text-align:center';
 status.textContent='Carregando cenário…';canvas.parentElement.append(status);
 try {
- await import('./vis-10-6/lab.mjs?v=9');
+ await import('./vis-10-6/lab.mjs?v=10');
  if(canvas.dataset.historicOak!=='true'||Number(canvas.dataset.drawn)<1)throw new Error('Primeiro quadro não renderizado.');
  canvas.dataset.startup='ready';status.remove();
 } catch(error) {
@@ -45,7 +45,10 @@ try {
 </script><script>
 (()=>{const zoom=document.getElementById('zoom'),quick=document.getElementById('zoomQuick'),follow=document.getElementById('follow');
 const sync=()=>{quick.textContent='Zoom '+(2.5*Number(zoom.value)).toLocaleString('pt-BR',{maximumFractionDigits:3})+'×';quick.title=zoom.selectedOptions[0].textContent;};
-quick.addEventListener('click',()=>{zoom.selectedIndex=(zoom.selectedIndex+1)%zoom.options.length;zoom.dispatchEvent(new Event('change'));follow.click();sync();});
+const set=i=>{zoom.selectedIndex=i;zoom.dispatchEvent(new Event('change'));follow.click();sync();};
+quick.addEventListener('click',()=>set((zoom.selectedIndex+1)%zoom.options.length));
+document.getElementById('zoomMinus').addEventListener('click',()=>set(Math.max(0,zoom.selectedIndex-1)));
+document.getElementById('zoomPlus').addEventListener('click',()=>set(Math.min(zoom.options.length-1,zoom.selectedIndex+1)));
 zoom.addEventListener('change',sync);sync();})();
 </script>
 <dialog id="artReview" class="art-review" aria-labelledby="artReviewTitle">
