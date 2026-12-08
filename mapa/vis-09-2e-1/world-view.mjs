@@ -84,7 +84,7 @@ export function drawDepth(c,layers,pos,sprite,view,w,h,treePainter=null,building
  let count=0;
  for(const a of orderedLayers(layers,pos)){
   if(a.kind==='actor'){const px=pos.x*TILE,py=pos.y*TILE-(pos.elevation||0);oval(c,'#4e593a88',px,py,5,2);c.drawImage(sprite,px-16*SPRITE_SCALE,py-36*SPRITE_SCALE,32*SPRITE_SCALE,40*SPRITE_SCALE);count++;continue;}
-  const ax=a.x,ay=a.kind==='building'?a.y:a.base;if(ax+(a.w||80)<left-16||ax-(a.kind==='building'?8:85)>right||a.base<top-8||ay-(a.kind==='plaza'?144:100)>bottom)continue;
+  const ax=a.x,ay=a.kind==='building'?a.y:a.base;if(ax+(a.w||80)<left-16||ax-(a.kind==='building'?8:85)>right||a.base<top-100||ay-(a.kind==='plaza'?144:100)>bottom)continue;
   if(a.kind==='plaza'){if(treePainter)treePainter(c,a);}else if(a.kind==='building'){if(!buildingPainter||!buildingPainter(c,a))building(c,a.lot);}else if(a.kind==='well')well(c,a);else if(a.kind==='oak')tree(c,a);else if(!treePainter||!treePainter(c,a))naturalTree(c,a);count++;
  }
  c.restore();return count;
