@@ -2,14 +2,14 @@ import {T,TILE} from '../map-01-5-1/model.mjs';
 import {manualCamera,advanceStride} from '../oeste-rp0/controles.mjs';
 import {DEFAULT_STATE} from '../../personagens/v1.0/palette.mjs';
 import {drawSprite} from '../../personagens/v1.0/renderer.mjs';
-import {ZONES,SITES,RESERVES,LOTS,JUNCTION,zoneAt,position,createTerrain,route,stepped} from './modelo.mjs';
+import {ZONES,SITES,RESERVES,LOTS,JUNCTION,zoneAt,position,createTerrain,route,stepped,usefulArea,WALK_SPEED} from './modelo.mjs';
 const $=id=>document.getElementById(id);
 const dialog=$('geoLab'),canvas=$('geoCanvas'),ctx=canvas.getContext('2d');
 const surface=document.createElement('canvas'),ground=surface.getContext('2d');
 const figure=document.createElement('canvas');figure.width=32;figure.height=40;
 const character=figure.getContext('2d');
 const map=createTerrain(),W=map.w*TILE,H=map.h*TILE;surface.width=W;surface.height=H;
-const speed=7;
+const speed=WALK_SPEED;
 const keys=new Map([['w','up'],['arrowup','up'],['s','down'],['arrowdown','down'],['a','left'],['arrowleft','left'],['d','right'],['arrowright','right']]);
 const zooms=[.75,1,1.5,2,2.5];
 const appearance={...DEFAULT_STATE,race:'human',body:'male',worldStride:true,scarf:false};
@@ -35,6 +35,10 @@ for(const b of RESERVES){
 }
 box(ground,'#9bd4dc',62*TILE,44*TILE,13,3);
 for(const s of SITES){$('geoDest').add(new Option(s.name,s.id));$('geoStart').add(new Option(s.name,s.id));}
+$('geoMeasure').textContent='Área livre de teste (sem vias e obstáculos): '+['jogador','bento','marta'].map(id=>{
+ const z=ZONES.find(a=>a.id===id);return (id==='jogador'?'Jogador':id==='bento'?'Bento':'Marta')+' '+usefulArea(map,z.id).toLocaleString('pt-BR');
+}).join(' · ')+' células.';
+
 $('geoDest').value='jogador';$('geoStart').value='praca';
 function describe(){
  const z=zoneAt(pos.x,pos.y);const j=Math.hypot(pos.x-JUNCTION.at[0],pos.y-JUNCTION.at[1])<9;

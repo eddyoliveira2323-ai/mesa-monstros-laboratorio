@@ -7,7 +7,7 @@ import {buildRegions,canStand,route,tile} from '../mapa/map-01-5-1/regions.mjs';
 import {T} from '../mapa/map-01-5-1/model.mjs';
 const [page,prior,index,lab]=await Promise.all(['mapa/vis-10-7.html','mapa/vis-10-6.html','index.html','mapa/vis-10-6/lab.mjs'].map(p=>readFile(p,'utf8')));
 const ids=s=>Array.from(s.matchAll(/\bid="([^"]+)"/g),m=>m[1]);
-const added=['warehouseDecor','warehouseVisit','rp0Building','rp0BuildingVisit','artReviewOpen','artReview','artReviewTitle','artReviewClose','artReviewBody','artNpcTitle','artReviewControls','artReviewDirection','artReviewPose','artReviewNpcs','rp0Residents','rp0ResidentChoice','rp0ResidentVisit','rp0Fauna','rp0FaunaChoice','rp0FaunaVisit','westPreview','westCrossingVisit','westPondVisit','zoomMinus','zoomPlus','geoOpen','geoLab','geoTitle','geoClose','geoCanvas','geoLocation','geoDistance','geoOverview','geoMinus','geoPlus','geoDest','geoGo','geoStart','geoRestart','geoStatus'];
+const added=['warehouseDecor','warehouseVisit','rp0Building','rp0BuildingVisit','artReviewOpen','artReview','artReviewTitle','artReviewClose','artReviewBody','artNpcTitle','artReviewControls','artReviewDirection','artReviewPose','artReviewNpcs','rp0Residents','rp0ResidentChoice','rp0ResidentVisit','rp0Fauna','rp0FaunaChoice','rp0FaunaVisit','westPreview','westCrossingVisit','westPondVisit','zoomMinus','zoomPlus','geoOpen','geoLab','geoTitle','geoClose','geoCanvas','geoLocation','geoDistance','geoOverview','geoMinus','geoPlus','geoDest','geoGo','geoStart','geoRestart','geoStatus','geoMeasure'];
 const shared=ids(page).filter(id=>!added.includes(id));
 assert.deepEqual(shared,ids(prior));
 for(const id of added)assert.equal(ids(page).filter(x=>x===id).length,1);
