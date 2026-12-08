@@ -6,10 +6,12 @@ import {prepareTown,buildingsFor,pointsFor} from '../mapa/vis-09-2e-1/urban.mjs'
 import {buildRegions,canStand,route,tile} from '../mapa/map-01-5-1/regions.mjs';
 import {T} from '../mapa/map-01-5-1/model.mjs';
 const [page,prior,index,lab]=await Promise.all(['mapa/vis-10-7.html','mapa/vis-10-6.html','index.html','mapa/vis-10-6/lab.mjs'].map(p=>readFile(p,'utf8')));
-const ids=s=>Array.from(s.matchAll(/\bid="([^"]+)"/g),m=>m[1]);const shared=ids(page).filter(id=>!['warehouseDecor','warehouseVisit'].includes(id));
+const ids=s=>Array.from(s.matchAll(/\bid="([^"]+)"/g),m=>m[1]);
+const added=['warehouseDecor','warehouseVisit','rp0Building','rp0BuildingVisit','artReviewOpen','artReview','artReviewTitle','artReviewClose','artReviewBody','artNpcTitle','artReviewControls','artReviewDirection','artReviewPose','artReviewNpcs'];
+const shared=ids(page).filter(id=>!added.includes(id));
 assert.deepEqual(shared,ids(prior));
-for(const id of ['warehouseDecor','warehouseVisit'])assert.equal(ids(page).filter(x=>x===id).length,1);
-assert.ok(page.includes('./vis-10-6/lab.mjs?v=2'));assert.ok(index.includes('mapa/vis-10-7.html'));
+for(const id of added)assert.equal(ids(page).filter(x=>x===id).length,1);
+assert.ok(page.includes('./vis-10-6/lab.mjs?v=5'));assert.ok(index.includes('mapa/vis-10-7.html'));
 const guard=page.match(/<select id="guardArt">([\s\S]*?)<\/select>/)[1];
 assert.match(guard,/<option value="e" selected>/);assert.ok(!guard.includes('value="f"'));
 assert.match(page,/<option value="refined" selected>/);

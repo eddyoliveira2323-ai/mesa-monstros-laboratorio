@@ -1,0 +1,19 @@
+.art-review{box-sizing:border-box;width:min(44rem,calc(100vw - 20px));max-height:calc(100dvh - 20px);margin:auto;background:#203028;color:#f4ead7;border:1px solid #aa986f;border-radius:12px;padding:0;overflow:auto;font:inherit;overscroll-behavior:contain}
+.art-review::backdrop{background:#101814b5}
+.art-review *{box-sizing:border-box}
+.art-review__head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;background:#203028;border-bottom:1px solid #526454}
+.art-review h2,.art-review h3,.art-review p{margin:0}
+.art-review h2{font-size:1.22rem;color:#f5db9c}
+.art-review h3{font-size:1.08rem;margin:4px 0 10px}
+.art-review p{margin:0 0 12px;font-size:.94rem;color:#e0d6c3;line-height:1.45}
+.art-review__body{display:grid;gap:18px;padding:15px}
+.art-review__controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:10px}
+.art-review__controls label{display:grid;gap:4px;font-size:.88rem}
+.art-review__controls select,.art-review__head button{min-height:44px;padding:8px 12px}
+.art-review__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:8px}
+.art-review__grid figure{margin:0;min-width:0;min-height:106px;display:grid;justify-items:center;align-content:center;gap:6px;padding:7px 4px;background:#29392f;border:1px solid #586755;border-radius:7px;text-align:center}
+.art-review__grid canvas{display:block;image-rendering:pixelated;width:auto;max-width:100%;height:64px}
+.art-review__grid figcaption{font-size:.88rem;line-height:1.24;overflow-wrap:anywhere}
+.art-review__jump{display:flex;flex-wrap:wrap;gap:6px}
+.art-review__jump button{min-height:44px;padding:5px 10px}
+.art-review h3{scroll-margin-top:76px}
