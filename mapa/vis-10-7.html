@@ -8,6 +8,7 @@
 <button id="rp0ResidentVisit" type="button">Visitar morador selecionado</button>
 <p>Prévia visual, sem interações ou mudanças nas rotinas.</p></div></details><details><summary>Novo traçado da vila</summary><div class="drawer-section">
 <button id="geoOpen" type="button" aria-haspopup="dialog">Abrir planta explorável · em revisão</button>
+<button id="geoPilotOpen" type="button" aria-haspopup="dialog">Experimentar casa e cachoeira</button>
 <p>Teste a escala e os percursos em uma planta contínua, sem alterar o mapa artístico abaixo.</p>
 <label><input id="westPreview" type="checkbox"> Usar o novo traçado (prévia)</label>
 <button id="westCrossingVisit" type="button">Começar no Cruzamento Oeste</button>
@@ -76,6 +77,7 @@ zoom.addEventListener('change',sync);sync();})();
 <div class="geo-zone-bar"><strong id="geoLocation">Praça do Carvalho</strong><span id="geoDistance">0 células percorridas</span></div>
 <div class="geo-toolbar">
 <div class="geo-row">
+<button id="geoPilot" type="button" aria-pressed="false">Arte da fazenda</button>
 <button id="geoOverview" type="button">Mapa geral / Explorar</button>
 <button id="geoMinus" type="button" aria-label="Diminuir zoom da planta">−</button>
 <button id="geoPlus" type="button" aria-label="Aumentar zoom da planta">+</button>
@@ -88,8 +90,9 @@ zoom.addEventListener('change',sync);sync();})();
 <button type="button" data-geodir="down" style="grid-area:down" aria-label="Mover para baixo">▼</button>
 <button type="button" data-geodir="right" style="grid-area:right" aria-label="Mover para a direita">▶</button>
 </div></div>
+<p id="geoPilotInfo" class="geo-legend" hidden>Piloto artístico: apenas a casa, a margem do lago e o caminho até o Cruzamento Oeste. O mapa geral sempre mostra a planta de referência.</p>
 <p class="geo-legend">Medidas da planta V2: Jogador 64×72 · Bento 48×40 · Marta 54×48. As nove ligações continuam no mesmo mapa.</p>
 <p id="geoMeasure" class="geo-legend"></p>
 <p id="geoStatus" class="geo-legend" role="status">Escolha um destino ou explore com WASD, setas ou os botões.</p>
-</dialog><script type="module" src="./geografia-rp0/view.mjs?v=2"></script>
+</dialog><script type="module" src="./geografia-rp0/view.mjs?v=4"></script>
 </body></html>
