@@ -11,7 +11,7 @@ const added=['warehouseDecor','warehouseVisit','rp0Building','rp0BuildingVisit',
 const shared=ids(page).filter(id=>!added.includes(id));
 assert.deepEqual(shared,ids(prior));
 for(const id of added)assert.equal(ids(page).filter(x=>x===id).length,1);
-assert.ok(page.includes('./vis-10-6/lab.mjs?v=5'));assert.ok(index.includes('mapa/vis-10-7.html'));
+assert.ok(page.includes('./vis-10-6/lab.mjs?v=6'));assert.ok(index.includes('mapa/vis-10-7.html'));
 const guard=page.match(/<select id="guardArt">([\s\S]*?)<\/select>/)[1];
 assert.match(guard,/<option value="e" selected>/);assert.ok(!guard.includes('value="f"'));
 assert.match(page,/<option value="refined" selected>/);
