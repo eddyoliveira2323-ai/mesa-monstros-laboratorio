@@ -44,6 +44,6 @@ test('all masks paint native pixels in bounded reusable frames',()=>{
 });
 test('VIS-10.7 selects the versioned module and starts with fauna off',async()=>{
  const html=await readFile(resolve(root,'mapa/vis-10-7.html'),'utf8');
- assert.match(html,/vis-10-6\/lab\.mjs\?v=8/);
+ assert.match(html,/vis-10-6\/lab\.mjs\?v=9/);
  assert.match(html,/<input id="rp0Fauna" type="checkbox">/);
 });

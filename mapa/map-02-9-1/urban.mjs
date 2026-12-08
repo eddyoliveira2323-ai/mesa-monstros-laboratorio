@@ -11,9 +11,9 @@ export const CORE=Object.freeze({x:44,y:39,w:82,h:88});
 // The future west-road junction is deferred; rural sites can still be visited using test samples.
 export const PORTALS=Object.freeze(BASE_PORTALS.filter(p=>!['village-rural','rural-east'].includes(p.id)));
 export const pointsFor=id=>previousPointsFor(id).filter(p=>!['village-rural','rural-east'].includes(p.id));
-export function walk(regions,state,dx,dy,allowTransition=true){let {region,x,y}=state;const m=regions[region],steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.12));for(let i=0;i<steps;i++){
+export function walk(regions,state,dx,dy,allowTransition=true,portals=PORTALS){let {region,x,y}=state;const m=regions[region],steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.12));for(let i=0;i<steps;i++){
  const nx=x+dx/steps,ny=y+dy/steps;
- for(const p of PORTALS){if(!allowTransition||p.from!==region||dx*p.dx+dy*p.dy<=0)continue;
+ for(const p of portals){if(!allowTransition||p.from!==region||dx*p.dx+dy*p.dy<=0)continue;
  const aligned=p.dx?Math.abs(y-p.y)<=.7:Math.abs(x-p.x)<=.7;
  const before=p.dx?(x-p.x)*p.dx:(y-p.y)*p.dy,after=p.dx?(nx-p.x)*p.dx:(ny-p.y)*p.dy;
  if(aligned&&before>=-1.2&&after>=-.65&&canStand(regions[p.to],p.tx,p.ty))return {region:p.to,x:p.tx,y:p.ty,transition:p.id};}

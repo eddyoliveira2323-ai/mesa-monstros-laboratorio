@@ -6,7 +6,12 @@
 <label><input id="rp0Residents" type="checkbox"> Mostrar moradores (prévia visual)</label>
 <label>Morador<select id="rp0ResidentChoice"></select></label>
 <button id="rp0ResidentVisit" type="button">Visitar morador selecionado</button>
-<p>Prévia visual, sem interações ou mudanças nas rotinas.</p></div></details><details><summary>Fauna no mapa</summary><div class="drawer-section">
+<p>Prévia visual, sem interações ou mudanças nas rotinas.</p></div></details><details><summary>Novo traçado da vila</summary><div class="drawer-section">
+<label><input id="westPreview" type="checkbox"> Usar o novo traçado (prévia)</label>
+<button id="westCrossingVisit" type="button">Começar no Cruzamento Oeste</button>
+<button id="westPondVisit" type="button">Ver a cachoeira da fazenda</button>
+<p>No cruzamento, siga para oeste até a casa do jogador, ou para sul até Marta. A fazenda do jogador liga ao bosque pelo norte e à avicultura de Bento pelo sul. A trilha de Marta leva à praia.</p>
+</div></details><details><summary>Fauna no mapa</summary><div class="drawer-section">
 <label><input id="rp0Fauna" type="checkbox"> Mostrar fauna (prévia visual)</label>
 <label>Animal<select id="rp0FaunaChoice"></select></label>
 <button id="rp0FaunaVisit" type="button">Visitar animal selecionado</button>
@@ -30,7 +35,7 @@ const status=document.createElement('div');
 status.id='startupStatus';status.setAttribute('role','status');status.style.cssText='position:absolute;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;padding:14px 20px;background:#25352b;color:#f6e5b9;border:1px solid #b99c65;border-radius:8px;text-align:center';
 status.textContent='Carregando cenário…';canvas.parentElement.append(status);
 try {
- await import('./vis-10-6/lab.mjs?v=8');
+ await import('./vis-10-6/lab.mjs?v=9');
  if(canvas.dataset.historicOak!=='true'||Number(canvas.dataset.drawn)<1)throw new Error('Primeiro quadro não renderizado.');
  canvas.dataset.startup='ready';status.remove();
 } catch(error) {
